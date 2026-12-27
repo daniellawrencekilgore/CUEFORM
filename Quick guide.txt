@@ -1,0 +1,38 @@
+CUEFORM   /   Windows   /   Listen v4.2
+Deconstruct. Visualize. Reinvent.
+
+GET STARTED
+Extract the entire ZIP. Double-click OPEN CUEFORM.cmd. Use Chrome for folder access. Look for Listen · v4.2 next to How it works. Export unsaved edits before closing older tabs. This version starts a local service on the first available port from 18851 through 18860. After ten minutes without a connected tab or active job, it shuts down.
+
+Use 64-bit Python 3.11 or newer. From this folder, run py -3 Install.py to set up a private Runtime folder with NumPy and SciPy.
+
+Use the official Codex or Claude Code CLI with your own signed-in account. CUEFORM has no API key field. Usage limits and charges may apply. This build was tested with Codex 0.179.0 on Windows. Local only works without either CLI. Opening the HTML file directly offers reduced offline processing.
+
+ANALYZE
+Connect a folder and select a recording, or import, drop or record one. The limit is 250 MB and five minutes. New recordings wait for Analyze. The main title still names the playing mix while the new selection is pending. Model changes your choice for the next run. Save choice keeps the current recording. Save & analyze starts the selected job. Afterglow is a built-in seven-channel example generated in your browser.
+
+GPT-6.3 ASTRA   /   AUDIO
+Codex runs in the background under your account. On a new analysis it sends OpenAI the full soundtrack as a 16 kHz mono WAV together with measurements of pitch, rhythm and stereo placement. The original file name and video frames are excluded. CUEFORM asks before the first transfer in the tab. Analyze only recordings you have permission to share. For offline work, choose Local only.
+
+The default is Medium. High gives the model more time to plan individual parts and can take several minutes. XHigh and Max can take longer and use more of your allowance. Your account must support the requested effort. A higher setting cannot guarantee cleaner extraction. If your Codex installation lacks audio support, update it or choose a different mode. CUEFORM does not silently substitute measurements for an audio attachment.
+
+CLAUDE CODE   /   MEASUREMENTS
+Claude Code runs in the background using your signed-in account, selected model and effort. Its input consists of signal measurements and media type. It does not listen to the waveform. If you explicitly enable the fallback and Claude is missing or signed out, Codex Medium can receive full audio instead. If analysis fails, you can accept reduced local filters or cancel to keep your mix.
+
+HOW IT WORKS
+The model writes a program for this recording. It can use timing, pitch, attacks, repetition and stereo information. A restricted local interpreter runs its equations on the original stereo audio. CUEFORM checks a loud passage, merges very quiet or nearly identical layers and checks that the layers sum to the original. Counts and names depend on the result. A single layer is possible. Solo each part to check for leakage, missing syllables or instruments that sound alike.
+
+Optional Review can make a second call. Astra receives the full recording, a short solo and the remaining mix. Claude receives the program and test measurements. CUEFORM tests a revision and can retain the first pass. Cancel stops local processing. A submitted request may still count toward account limits. How it works shows the effective provider, model, effort, listening notes when available, review outcome, run details and the next choice.
+
+STATUS AND TIMING
+Elapsed time covers this analysis. The separate countdown shows the current call deadline, not a completion estimate. Codex has up to six minutes for Low or Medium, ten for High and fifteen for XHigh or Max. Review can start a second call with a new deadline. Long gaps between events can occur while waiting. The app shows the last update and warns if the local service becomes unreachable. Cancel stops the local job. If a call fails, cancel the reduced-processing prompt to keep your mix and retry manually. A submission may count toward usage.
+
+SAVED RESULTS
+Reselect the recording to reopen its saved layers automatically. A content check prevents reuse if the file changed. CUEFORM prefers the current settings and otherwise restores the most recent saved result. How it works identifies the actual run. Changing model or effort never starts a job. Direct imports are also available under Recent after switching to Demo in this tab. Analyze again starts fresh after confirmation. A failed provider call does not overwrite your saved provider result. Switching recordings does not retain mixer edits or added sounds. Export your work first.
+
+The Windows service saves completed model layers in Saved analyses beside the app. Keep this folder private. It is excluded from the release ZIP. Three minutes with six stereo layers requires about 381 MB of storage. The last result also stays in memory during Demo. Local filters, previous results and disk write failures use browser storage when available. Browser data deletion, private browsing, a different port, low storage or another browser can make results unavailable. Older versions use separate storage. Use How it works > Choosing a file and reusing results to clear saved audio or forget the folder.
+
+MIX
+Use M to mute, S to solo, and the channel name for EQ and effects. Neutral resets channel controls. A/B compares original and remix. Export the mix or selected layer as a stereo 44.1 kHz WAV. Add sound creates Score & FX at the playhead. Undo sound removes the lane when the last addition is gone. Compatible MP4 clips can export to MOV with replacement audio. Check timing before delivery.
+
+Use ? for the tour. In Soul, U unfolds the sculpture. For larger sets, selecting a channel switches between groups of seven forms. Your media and edits are not saved as a persistent project.

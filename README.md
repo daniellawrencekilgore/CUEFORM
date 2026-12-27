@@ -1,0 +1,64 @@
+# CUEFORM
+
+Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM runs on Windows in a browser connected to a local Python service.
+
+![Studio showing the seven demo channels and the bass mixer](docs/studio.png)
+
+**[Download the Windows source ZIP](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip)** · [Install with an AI assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md)
+
+## Try it in a minute
+
+1. Extract the entire ZIP into a writable folder. Use Windows with 64-bit Python 3.11 or newer and a recent Chrome browser. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration.
+2. Open a terminal in the folder containing `Install.py` and run `py -3 Install.py`. If you use `python` on PATH instead, use `python Install.py`. The installer downloads NumPy and SciPy into a private `Runtime` folder. No administrator account is required.
+3. Double-click **OPEN CUEFORM.cmd**. The browser opens on the loopback interface. Keep the whole folder together.
+4. Click **Play**, choose **Drop I**, and try **Low rider**. Compare **A Original** with **B Remix**. Solo Keys & pad in Studio, open Spectrum, then click the violet bass strand in Soul and turn its level down. Use **Export** to save a stereo WAV.
+
+The public example, **Afterglow**, is a seven-channel sound check synthesized in your browser. The video uses a different, prepared track. Neither demo needs an AI call. The Mac-style desktop in the video is a presentation choice. This installer targets Windows.
+
+## Use your own recording
+
+Drop a file or choose **Import**. Select **Model**, choose your provider and effort, save the choice and click **Analyze**. Selecting a file can reopen an existing result without a new call. A new job starts only when you choose Analyze or Save & analyze. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
+
+- **Studio** offers solos, mutes, EQ, pan, echo, section loops, presets, A/B, and export. The demo also supports reordering and a bass MIDI sketch. Imported recordings can have a Score & FX lane when you add a sound.
+- **Spectrum** shows frequency history for the selected layer.
+- **Soul** represents layers as interactive strands. Click one to mix it, drag to rotate, or press U to unfold. Keys 1–3 switch views and Space toggles playback.
+
+Files must be 0.1 seconds to five minutes long, up to 250 MB, and decodable by the browser. Direct HTTPS media links require cross-origin permission. YouTube links open as references. WAV exports cover the full arrangement. Export edits before leaving. A saved analysis is not a saved mixing session.
+
+## Optional providers and privacy
+
+**Use your own signed-in accounts.** CUEFORM is independent software. No model access, subscription, API key, account or usage allowance is bundled. Provider availability, terms, usage limits and charges apply. Use only material you have permission to process and share. Check the [quick guide](Quick%20guide.txt) before enabling audio transfer.
+
+| Choice | What leaves the computer | What stays local |
+| --- | --- | --- |
+| Local only | Nothing sent to an AI provider | Reduced signal filters, playback and export |
+| Codex / GPT-6.3 Astra | With permission, the full soundtrack as a 16 kHz mono WAV, acoustic measurements and media type. Review may send the full track again and separated excerpts. | Original stereo processing, mixing, checks and export |
+| Claude Code / Opus 5.6, Sonnet 5.6 or Fable 5.2 | Measurements and media type. Review can include the prior program and measured results. | Waveform processing and local rendering. If you explicitly enable and approve Codex fallback, the Astra audio rules apply. |
+
+Install the official [Codex CLI](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup) separately. Sign in via `codex login` or `claude auth login`, and check `codex login status` or `claude auth status`. Restart CUEFORM after installing a CLI. The integration expects ChatGPT or Claude account sign-in and a compatible CLI with access to the chosen model. CUEFORM does not read or distribute your login secrets. Do not copy credentials into this repo.
+
+A model proposes a recording-specific set of equations based on timing, frequency, pitch, attacks and stereo position. CUEFORM validates the restricted expressions and applies them locally. It checks overlap and whether the layers recombine. Separation is approximate. Quiet or similar parts can merge, and a clean sum does not guarantee clean solos. The app does not download pretrained separation weights.
+
+Model results are stored in **Saved analyses** beside the app. Browser storage can also hold local results and folder permissions. These files contain audio. Keep them private and clear saved results in the app on shared devices. The service uses a local address and exits after about ten idle minutes without a connected tab or active job.
+
+## Troubleshooting
+
+- **CLI unavailable** — Check login and model access, or try Local only. Older CLIs may lack native audio input or model confirmation.
+- **Slow analysis** — Start with a short passage and Medium. Review may make a second request. Cancellation cannot reverse already submitted usage.
+- **Blank Soul view** — Enable hardware acceleration, reopen Chrome and check WebGL 2. Studio and Spectrum remain usable.
+- **No Python launcher** — Install [64-bit Python](https://www.python.org/downloads/windows/) or run the installer with an existing compatible `python`. For an offline demo only, open `Engine/CUEFORM.html` directly.
+- **Moving computers** — Extract a clean copy and rerun the installer. Keep saved analyses separate and never upload your Runtime folder.
+
+## Project map
+
+| Location | Purpose |
+| --- | --- |
+| `Engine/CUEFORM.html` | Browser app, Web Audio mixer, visualizations and built-in demo |
+| `Engine/qstudio.py` | Local server, analysis orchestration and cache |
+| `Engine/advisor.py` | Provider authentication checks and one-shot requests |
+| `Engine/spectral.py` | Local signal analysis, expression interpreter and rendering |
+| `tests/` | Automated tests and offline benchmark |
+| `benchmarks/`, `docs/` | Profiling tools, results and flame graphs |
+
+Run `Runtime\Scripts\python.exe -B -m unittest discover -s tests` for offline checks. The optional browser tests require Node, Chrome and playwright-core. They run with no AI calls. See [measurements and reproduction instructions](docs/PERFORMANCE.md).
+

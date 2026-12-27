@@ -1,0 +1,23 @@
+Runtime/
+Saved analyses/
+__pycache__/
+*.py[cod]
+*.cfa
+*.log
+*.tmp
+.env*
+*.key
+*.pem
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.mp4
+*.mov
+*.zip
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
+*-samples.json
+

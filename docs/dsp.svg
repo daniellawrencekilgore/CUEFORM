@@ -1,0 +1,902 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 840" width="1240" height="840" role="img" aria-label="CUEFORM DSP performance comparison">
+<rect width="1240" height="840" fill="#12131d"/>
+<style>text{font-family:Segoe UI,sans-serif;fill:#edf1ff}g:hover rect{stroke:#fff;stroke-width:1}</style>
+<text x="36" y="51" style="font-size:29px;fill:#ffffff;font-weight:600">CUEFORM   /   Local DSP profile, average of three runs</text>
+<text x="36" y="83" style="font-size:17px;fill:#b3bace;font-weight:400">180 seconds, 44.1 kHz stereo   •   8 layers   •   Fixed program, no network   •   cProfile + sampled process working set</text>
+<text x="36" y="128" style="font-size:19px;fill:#fff;font-weight:600">Before   /   68.93 s elapsed    ·    66.28 s process CPU    ·    454.8 MiB peak sampled working set</text>
+<g><title>phase  16.704s</title><rect x="36.00" y="187" width="282.25" height="31" rx="2" fill="#ed8674"/>
+<text x="41" y="208" style="font-size:12px;fill:#141521;font-weight:600">phase  16.704s</text>
+</g>
+<g><title>render  13.005s</title><rect x="36.00" y="154" width="219.58" height="31" rx="2" fill="#fab99e"/>
+<text x="41" y="175" style="font-size:12px;fill:#141521;font-weight:600">render  13.005s</text>
+</g>
+<g><title>context  1.973s</title><rect x="256.38" y="154" width="32.63" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>study  1.198s</title><rect x="289.81" y="154" width="19.51" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>evaluate  0.526s</title><rect x="310.12" y="154" width="8.11" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>render  11.401s</title><rect x="319.05" y="187" width="192.39" height="31" rx="2" fill="#ffa973"/>
+<text x="324.0537045018747" y="208" style="font-size:12px;fill:#141521;font-weight:600">render  11.401s</text>
+</g>
+<g><title>vocal_mask  6.719s</title><rect x="319.05" y="154" width="113.06" height="31" rx="2" fill="#fab99e"/>
+<text x="324.0537045018747" y="175" style="font-size:12px;fill:#141521;font-weight:600">vocal_mask</text>
+</g>
+<g><title>features  1.733s</title><rect x="432.91" y="154" width="28.56" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>stack  1.309s</title><rect x="462.27" y="154" width="21.38" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>masks  0.749s</title><rect x="484.45" y="154" width="11.89" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>enrich  0.566s</title><rect x="497.15" y="154" width="8.78" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>copy  0.229s</title><rect x="506.73" y="154" width="3.09" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>max  0.038s</title><rect x="510.62" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>len  0.022s</title><rect x="511.26" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>min  0.021s</title><rect x="511.64" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>__ua_function__  0.007s</title><rect x="512.00" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>arange  0.003s</title><rect x="512.11" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_stack_dispatcher  0.003s</title><rect x="512.15" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_rank_filter  8.183s</title><rect x="512.25" y="187" width="137.87" height="31" rx="2" fill="#ffc98b"/>
+<text x="517.2483192559374" y="208" style="font-size:12px;fill:#141521;font-weight:600">_rank_filter</text>
+</g>
+<g><title>rank_filter  8.173s</title><rect x="512.25" y="154" width="137.69" height="31" rx="2" fill="#fab99e"/>
+<text x="517.2483192559374" y="175" style="font-size:12px;fill:#141521;font-weight:600">rank_filter</text>
+</g>
+<g><title>ones  0.003s</title><rect x="650.74" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>correlate1d  6.415s</title><rect x="650.92" y="187" width="107.91" height="31" rx="2" fill="#ed8674"/>
+<text x="655.9203570393992" y="208" style="font-size:12px;fill:#141521;font-weight:600">correlate1d</text>
+</g>
+<g><title>correlate1d  6.384s</title><rect x="650.92" y="154" width="107.38" height="31" rx="2" fill="#fab99e"/>
+<text x="655.9203570393992" y="175" style="font-size:12px;fill:#141521;font-weight:600">correlate1d</text>
+</g>
+<g><title>_get_output  0.015s</title><rect x="759.10" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>copy  0.005s</title><rect x="759.35" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>asarray  0.004s</title><rect x="759.43" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_invalid_origin  0.003s</title><rect x="759.51" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>cdist  6.290s</title><rect x="759.63" y="187" width="105.78" height="31" rx="2" fill="#ffa973"/>
+<text x="764.6312906644458" y="208" style="font-size:12px;fill:#141521;font-weight:600">cdist  6.290s</text>
+</g>
+<g><title>cdist_sqeuclidean  6.289s</title><rect x="759.63" y="154" width="105.78" height="31" rx="2" fill="#fab99e"/>
+<text x="764.6312906644458" y="175" style="font-size:12px;fill:#141521;font-weight:600">cdist_sqeucl…</text>
+</g>
+<g><title>interpret  5.814s</title><rect x="866.21" y="187" width="97.72" height="31" rx="2" fill="#ffc98b"/>
+<text x="871.212897256627" y="208" style="font-size:12px;fill:#141521;font-weight:600">interpret</text>
+</g>
+<g><title>mul  3.700s</title><rect x="866.21" y="154" width="61.90" height="31" rx="2" fill="#fab99e"/>
+<text x="871.212897256627" y="175" style="font-size:12px;fill:#141521;font-weight:600">mul</text>
+</g>
+<g><title>add  1.309s</title><rect x="928.91" y="154" width="21.38" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>sub  0.511s</title><rect x="951.09" y="154" width="7.86" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>constant  0.080s</title><rect x="959.75" y="154" width="0.56" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>run  0.068s</title><rect x="961.11" y="154" width="0.35" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>lambda  0.046s</title><rect x="962.26" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>gaussian_filter  0.044s</title><rect x="963.04" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>isinstance  0.042s</title><rect x="963.79" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>truediv  0.006s</title><rect x="964.50" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>len  0.003s</title><rect x="964.61" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>c2r  3.119s</title><rect x="964.73" y="187" width="52.05" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>c2r  3.103s</title><rect x="964.73" y="154" width="51.78" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_asfarray  0.011s</title><rect x="1017.31" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>r2c  1.282s</title><rect x="1017.58" y="187" width="20.92" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>r2c  1.278s</title><rect x="1017.58" y="154" width="20.86" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_asfarray  0.003s</title><rect x="1039.24" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>run  1.271s</title><rect x="1039.30" y="187" width="20.73" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>interpret  1.246s</title><rect x="1039.30" y="154" width="20.31" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>phase  0.025s</title><rect x="1060.41" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>clip  1.250s</title><rect x="1060.84" y="187" width="20.38" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_clip  1.238s</title><rect x="1060.84" y="154" width="20.17" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_wrapfunc  0.012s</title><rect x="1081.81" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_sum  0.893s</title><rect x="1082.02" y="187" width="14.32" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.893s</title><rect x="1082.02" y="154" width="14.32" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>partition  0.709s</title><rect x="1097.14" y="187" width="11.22" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>partition  0.663s</title><rect x="1097.14" y="154" width="10.44" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>copy  0.046s</title><rect x="1108.38" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>mean  0.673s</title><rect x="1109.16" y="187" width="10.61" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_mean  0.673s</title><rect x="1109.16" y="154" width="10.61" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_mean  0.628s</title><rect x="1120.57" y="187" width="9.85" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.611s</title><rect x="1120.57" y="154" width="9.55" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_count_reduce_items  0.015s</title><rect x="1130.92" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_wrapfunc  0.558s</title><rect x="1131.21" y="187" width="8.66" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>argpartition  0.493s</title><rect x="1131.21" y="154" width="7.55" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>round  0.044s</title><rect x="1139.56" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>clip  0.011s</title><rect x="1140.30" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>argsort  0.005s</title><rect x="1140.48" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>getattr  0.005s</title><rect x="1140.57" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>uniform_filter1d  0.512s</title><rect x="1140.67" y="187" width="7.88" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>uniform_filter1d  0.509s</title><rect x="1140.67" y="154" width="7.82" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_get_output  0.003s</title><rect x="1149.29" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>masks  0.512s</title><rect x="1149.35" y="187" width="7.88" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>stack  0.334s</title><rect x="1149.35" y="154" width="4.87" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>interpret  0.163s</title><rect x="1155.02" y="154" width="1.97" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>listcomp  0.010s</title><rect x="1157.78" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>features  0.374s</title><rect x="1158.03" y="187" width="5.54" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>abs  0.209s</title><rect x="1158.03" y="154" width="2.74" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>sum  0.155s</title><rect x="1161.56" y="154" width="1.83" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>uniform_filter1d  0.003s</title><rect x="1164.19" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>sum  0.344s</title><rect x="1164.37" y="187" width="5.03" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>genexpr  0.336s</title><rect x="1164.37" y="154" width="4.90" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_sum  0.008s</title><rect x="1170.06" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>maximum_filter1d  0.295s</title><rect x="1170.20" y="187" width="4.20" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>min_or_max_filter1d  0.291s</title><rect x="1170.20" y="154" width="4.14" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>context  0.261s</title><rect x="1175.19" y="187" width="3.62" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>abs  0.163s</title><rect x="1175.19" y="154" width="1.96" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>argmax  0.055s</title><rect x="1177.95" y="154" width="0.13" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>reduceat  0.018s</title><rect x="1178.88" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>max  0.015s</title><rect x="1179.19" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>study  0.197s</title><rect x="1179.61" y="187" width="2.54" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>abs  0.132s</title><rect x="1179.61" y="154" width="1.44" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>diff  0.054s</title><rect x="1181.86" y="154" width="0.11" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>listcomp  0.003s</title><rect x="1182.77" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>listcomp  0.137s</title><rect x="1182.95" y="187" width="1.53" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>interpret  0.123s</title><rect x="1182.95" y="154" width="1.28" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>constant  0.007s</title><rect x="1185.03" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>broadcast_to  0.003s</title><rect x="1185.15" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>gaussian_filter1d  0.136s</title><rect x="1185.28" y="187" width="1.51" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_gaussian_kernel1d  0.087s</title><rect x="1185.28" y="154" width="0.67" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>correlate1d  0.042s</title><rect x="1186.76" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>isinstance  0.008s</title><rect x="1187.46" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_amax  0.123s</title><rect x="1187.59" y="187" width="1.28" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>reduce  0.123s</title><rect x="1187.59" y="154" width="1.28" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>gaussian_filter  0.088s</title><rect x="1189.67" y="187" width="0.69" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>gaussian_filter1d  0.034s</title><rect x="1189.67" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_get_output  0.025s</title><rect x="1190.24" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_normalize_sequence  0.016s</title><rect x="1190.67" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_check_axes  0.006s</title><rect x="1190.94" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>listcomp  0.005s</title><rect x="1191.04" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_get_output  0.086s</title><rect x="1191.16" y="187" width="0.65" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>zeros  0.056s</title><rect x="1191.16" y="154" width="0.15" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_name_get  0.025s</title><rect x="1192.11" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>isinstance  0.005s</title><rect x="1192.53" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>pad  0.082s</title><rect x="1192.62" y="187" width="0.59" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_pad_simple  0.082s</title><rect x="1192.62" y="154" width="0.58" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>enrich  0.081s</title><rect x="1194.00" y="187" width="0.57" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>abs  0.044s</title><rect x="1194.00" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>zeros_like  0.035s</title><rect x="1194.74" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>broadcast_to  0.050s</title><rect x="1195.37" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_broadcast_to  0.050s</title><rect x="1195.37" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_gaussian_kernel1d  0.034s</title><rect x="1196.22" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>arange  0.028s</title><rect x="1196.22" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>sum  0.006s</title><rect x="1196.68" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>vocal_mask  0.031s</title><rect x="1196.79" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>unit  0.018s</title><rect x="1196.79" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>blur  0.008s</title><rect x="1197.09" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>maximum_filter1d  0.003s</title><rect x="1197.22" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>evaluate  0.030s</title><rect x="1197.32" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>abs  0.028s</title><rect x="1197.32" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_wrapreduction  0.028s</title><rect x="1197.83" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>reduce  0.027s</title><rect x="1197.83" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_all  0.022s</title><rect x="1198.31" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.022s</title><rect x="1198.31" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>blur  0.019s</title><rect x="1198.68" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>gaussian_filter  0.019s</title><rect x="1198.68" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_execute_1D  0.015s</title><rect x="1199.00" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>c2r  0.010s</title><rect x="1199.00" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>r2c  0.003s</title><rect x="1199.18" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>unit  0.015s</title><rect x="1199.26" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>clip  0.013s</title><rect x="1199.26" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>stack  0.013s</title><rect x="1199.50" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>listcomp  0.007s</title><rect x="1199.50" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>setcomp  0.004s</title><rect x="1199.61" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_normalize_sequence  0.013s</title><rect x="1199.72" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>iterable  0.009s</title><rect x="1199.72" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>isinstance  0.003s</title><rect x="1199.88" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_broadcast_to  0.013s</title><rect x="1199.93" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>any  0.004s</title><rect x="1199.93" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>array  0.003s</title><rect x="1200.00" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>iterable  0.003s</title><rect x="1200.05" y="154" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_amin  0.012s</title><rect x="1200.15" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>reduce  0.012s</title><rect x="1200.15" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>median_filter  0.012s</title><rect x="1200.36" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_rank_filter  0.012s</title><rect x="1200.36" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_name_get  0.012s</title><rect x="1200.56" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>_name_includes_bit_suffix  0.007s</title><rect x="1200.56" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_kind_name  0.003s</title><rect x="1200.68" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>median  0.012s</title><rect x="1200.76" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_ureduce  0.012s</title><rect x="1200.76" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>issubdtype  0.011s</title><rect x="1200.95" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>issubclass_  0.010s</title><rect x="1200.95" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>max  0.010s</title><rect x="1201.14" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>_amax  0.009s</title><rect x="1201.14" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_name_includes_bit_suffix  0.010s</title><rect x="1201.31" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>issubdtype  0.010s</title><rect x="1201.31" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>irfft  0.010s</title><rect x="1201.49" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_execute_1D  0.010s</title><rect x="1201.49" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>__instancecheck__  0.009s</title><rect x="1201.65" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>_abc_instancecheck  0.009s</title><rect x="1201.65" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>lambda  0.008s</title><rect x="1201.81" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>clip  0.007s</title><rect x="1201.81" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_asfarray  0.007s</title><rect x="1201.94" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>array  0.003s</title><rect x="1201.94" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>newbyteorder  0.002s</title><rect x="1202.00" y="154" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>iterable  0.006s</title><rect x="1202.06" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>iter  0.006s</title><rect x="1202.06" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>__subclasscheck__  0.006s</title><rect x="1202.17" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_abc_subclasscheck  0.006s</title><rect x="1202.17" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_workers  0.005s</title><rect x="1202.27" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>getattr  0.005s</title><rect x="1202.27" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>__ua_function__  0.005s</title><rect x="1202.36" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>irfft  0.003s</title><rect x="1202.36" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_ureduce  0.005s</title><rect x="1202.45" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_median  0.003s</title><rect x="1202.45" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_median_nancheck  0.005s</title><rect x="1202.53" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>take  0.004s</title><rect x="1202.53" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_quantile  0.004s</title><rect x="1202.61" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>partition  0.003s</title><rect x="1202.61" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_median  0.004s</title><rect x="1202.69" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>issubclass_  0.004s</title><rect x="1202.76" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>issubclass  0.004s</title><rect x="1202.76" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>constant  0.003s</title><rect x="1202.83" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>isinstance  0.003s</title><rect x="1202.83" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>isinstance  0.003s</title><rect x="1202.88" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>__instancecheck__  0.003s</title><rect x="1202.88" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>sort  0.003s</title><rect x="1202.94" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>sort  0.003s</title><rect x="1202.94" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>any  0.003s</title><rect x="1202.99" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>isrealobj  0.003s</title><rect x="1203.04" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>iscomplexobj  0.003s</title><rect x="1203.04" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_stack_dispatcher  0.003s</title><rect x="1203.09" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_arrays_for_stack_dispatcher  0.003s</title><rect x="1203.09" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>parse  0.003s</title><rect x="1203.15" y="187" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>compile  0.003s</title><rect x="1203.15" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>rfft  0.003s</title><rect x="1203.19" y="187" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_execute_1D  0.003s</title><rect x="1203.19" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>extend  0.002s</title><rect x="1203.24" y="187" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>iter_child_nodes  0.002s</title><rect x="1203.24" y="154" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>Total  68.926s</title><rect x="36.00" y="220" width="1167.20" height="31" rx="2" fill="#baaeff"/>
+<text x="41" y="241" style="font-size:12px;fill:#141521;font-weight:600">Total  68.926s</text>
+</g>
+<text x="36" y="279" style="font-size:15px;fill:#c3cbe3;font-weight:600">Stage durations</text>
+<g><title>study  1.893s</title><rect x="36.00" y="290" width="31.28" height="31" rx="2" fill="#7dcdd9"/>
+</g>
+<g><title>context  10.784s</title><rect x="68.08" y="290" width="181.94" height="31" rx="2" fill="#85cddd"/>
+<text x="73.08439570303074" y="311" style="font-size:12px;fill:#141521;font-weight:600">context  10.784s</text>
+</g>
+<g><title>render  55.433s</title><rect x="250.82" y="290" width="938.55" height="31" rx="2" fill="#7ee1bc"/>
+<text x="255.8221471982311" y="311" style="font-size:12px;fill:#141521;font-weight:600">render  55.433s</text>
+</g>
+<g><title>evaluate  0.816s</title><rect x="1190.17" y="290" width="13.03" height="31" rx="2" fill="#abe4bf"/>
+</g>
+<text x="36" y="344" style="font-size:14px;fill:#b3bace;font-weight:400">study 1.89 s    ·    context 10.78 s    ·    render 55.43 s    ·    evaluate 0.82 s</text>
+<text x="36" y="386" style="font-size:19px;fill:#fff;font-weight:600">After   /   59.99 s elapsed    ·    55.58 s process CPU    ·    448.0 MiB peak sampled working set</text>
+<g><title>phase  19.048s</title><rect x="36.00" y="445" width="321.98" height="31" rx="2" fill="#ed8674"/>
+<text x="41" y="466" style="font-size:12px;fill:#141521;font-weight:600">phase  19.048s</text>
+</g>
+<g><title>render  12.728s</title><rect x="36.00" y="412" width="214.88" height="31" rx="2" fill="#fab99e"/>
+<text x="41" y="433" style="font-size:12px;fill:#141521;font-weight:600">render  12.728s</text>
+</g>
+<g><title>context  3.983s</title><rect x="251.68" y="412" width="66.69" height="31" rx="2" fill="#f3d09e"/>
+<text x="256.6845006966398" y="433" style="font-size:12px;fill:#141521;font-weight:600">context</text>
+</g>
+<g><title>study  1.911s</title><rect x="319.17" y="412" width="31.59" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>evaluate  0.425s</title><rect x="351.56" y="412" width="6.39" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>render  10.646s</title><rect x="358.78" y="445" width="179.61" height="31" rx="2" fill="#ffa973"/>
+<text x="363.77504383390334" y="466" style="font-size:12px;fill:#141521;font-weight:600">render  10.646s</text>
+</g>
+<g><title>vocal_mask  7.201s</title><rect x="358.78" y="412" width="121.23" height="31" rx="2" fill="#fab99e"/>
+<text x="363.77504383390334" y="433" style="font-size:12px;fill:#141521;font-weight:600">vocal_mask</text>
+</g>
+<g><title>features  1.655s</title><rect x="480.80" y="412" width="27.24" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>masks  0.802s</title><rect x="508.84" y="412" width="12.79" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>enrich  0.643s</title><rect x="522.43" y="412" width="10.09" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>copy  0.241s</title><rect x="533.32" y="412" width="3.29" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>max  0.040s</title><rect x="537.41" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>len  0.026s</title><rect x="538.09" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>min  0.023s</title><rect x="538.53" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>__ua_function__  0.008s</title><rect x="538.92" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>correlate1d  7.114s</title><rect x="539.18" y="445" width="119.75" height="31" rx="2" fill="#ffc98b"/>
+<text x="544.1844412223139" y="466" style="font-size:12px;fill:#141521;font-weight:600">correlate1d</text>
+</g>
+<g><title>correlate1d  7.073s</title><rect x="539.18" y="412" width="119.06" height="31" rx="2" fill="#fab99e"/>
+<text x="544.1844412223139" y="433" style="font-size:12px;fill:#141521;font-weight:600">correlate1d</text>
+</g>
+<g><title>_get_output  0.018s</title><rect x="659.04" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>copy  0.011s</title><rect x="659.34" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>asarray  0.005s</title><rect x="659.52" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_invalid_origin  0.003s</title><rect x="659.60" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>interpret  6.316s</title><rect x="659.73" y="445" width="106.23" height="31" rx="2" fill="#ed8674"/>
+<text x="664.7341711697987" y="466" style="font-size:12px;fill:#141521;font-weight:600">interpret</text>
+</g>
+<g><title>mul  3.942s</title><rect x="659.73" y="412" width="66.00" height="31" rx="2" fill="#fab99e"/>
+<text x="664.7341711697987" y="433" style="font-size:12px;fill:#141521;font-weight:600">mul</text>
+</g>
+<g><title>add  1.459s</title><rect x="726.54" y="412" width="23.92" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>sub  0.588s</title><rect x="751.26" y="412" width="9.17" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>constant  0.083s</title><rect x="761.23" y="412" width="0.61" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>run  0.075s</title><rect x="762.64" y="412" width="0.48" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>lambda  0.061s</title><rect x="763.91" y="412" width="0.24" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>isinstance  0.048s</title><rect x="764.95" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>gaussian_filter  0.047s</title><rect x="765.76" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>truediv  0.005s</title><rect x="766.55" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>len  0.003s</title><rect x="766.63" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>broadcast_to  0.003s</title><rect x="766.68" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>c2r  3.317s</title><rect x="766.77" y="445" width="55.40" height="31" rx="2" fill="#ffa973"/>
+<text x="771.7666679917576" y="466" style="font-size:12px;fill:#141521;font-weight:600">c2r</text>
+</g>
+<g><title>c2r  3.302s</title><rect x="766.77" y="412" width="55.15" height="31" rx="2" fill="#fab99e"/>
+<text x="771.7666679917576" y="433" style="font-size:12px;fill:#141521;font-weight:600">c2r</text>
+</g>
+<g><title>_asfarray  0.010s</title><rect x="822.72" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>features  2.373s</title><rect x="822.97" y="445" width="39.41" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_median_slices  2.107s</title><rect x="822.97" y="412" width="34.90" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>abs  0.216s</title><rect x="858.67" y="412" width="2.87" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>zeros_like  0.041s</title><rect x="862.34" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>uniform_filter1d  0.003s</title><rect x="863.02" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>clip  0.002s</title><rect x="863.08" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>r2c  1.627s</title><rect x="863.18" y="445" width="26.78" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>r2c  1.623s</title><rect x="863.18" y="412" width="26.70" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_asfarray  0.003s</title><rect x="890.69" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>run  1.389s</title><rect x="890.76" y="445" width="22.73" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>interpret  1.374s</title><rect x="890.76" y="412" width="22.49" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>phase  0.015s</title><rect x="914.05" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>clip  1.125s</title><rect x="914.29" y="445" width="18.26" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_clip  1.108s</title><rect x="914.29" y="412" width="17.97" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_wrapfunc  0.017s</title><rect x="933.06" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_median  0.888s</title><rect x="933.35" y="445" width="14.26" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>partition  0.884s</title><rect x="933.35" y="412" width="14.18" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_median_nancheck  0.003s</title><rect x="948.33" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_sum  0.843s</title><rect x="948.40" y="445" width="13.48" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.843s</title><rect x="948.40" y="412" width="13.48" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>mean  0.761s</title><rect x="962.68" y="445" width="12.09" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_mean  0.761s</title><rect x="962.68" y="412" width="12.09" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_wrapfunc  0.725s</title><rect x="975.58" y="445" width="11.48" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>argpartition  0.652s</title><rect x="975.58" y="412" width="10.25" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>round  0.051s</title><rect x="986.63" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>clip  0.012s</title><rect x="987.49" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>getattr  0.005s</title><rect x="987.70" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>argmax  0.003s</title><rect x="987.78" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_mean  0.643s</title><rect x="987.86" y="445" width="10.10" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.628s</title><rect x="987.86" y="412" width="9.85" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_count_reduce_items  0.013s</title><rect x="998.51" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>uniform_filter1d  0.568s</title><rect x="998.77" y="445" width="8.83" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>uniform_filter1d  0.563s</title><rect x="998.77" y="412" width="8.73" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_get_output  0.005s</title><rect x="1008.30" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>maximum_filter1d  0.340s</title><rect x="1008.39" y="445" width="4.96" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>min_or_max_filter1d  0.336s</title><rect x="1008.39" y="412" width="4.90" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>context  0.332s</title><rect x="1014.16" y="445" width="4.82" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>abs  0.188s</title><rect x="1014.16" y="412" width="2.39" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>argmax  0.081s</title><rect x="1017.34" y="412" width="0.57" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>max  0.028s</title><rect x="1018.72" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>reduceat  0.020s</title><rect x="1019.20" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>ascontiguousarray  0.003s</title><rect x="1019.53" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>masks  0.331s</title><rect x="1019.78" y="445" width="4.80" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>interpret  0.326s</title><rect x="1019.78" y="412" width="4.72" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>study  0.321s</title><rect x="1025.38" y="445" width="4.65" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>abs  0.202s</title><rect x="1025.38" y="412" width="2.62" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>diff  0.093s</title><rect x="1028.81" y="412" width="0.78" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>listcomp  0.010s</title><rect x="1030.39" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>extend  0.005s</title><rect x="1030.56" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>asarray  0.002s</title><rect x="1030.64" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_amax  0.195s</title><rect x="1030.83" y="445" width="2.50" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.195s</title><rect x="1030.83" y="412" width="2.50" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>gaussian_filter1d  0.140s</title><rect x="1034.13" y="445" width="1.57" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_gaussian_kernel1d  0.089s</title><rect x="1034.13" y="412" width="0.70" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>correlate1d  0.044s</title><rect x="1035.63" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>isinstance  0.008s</title><rect x="1036.37" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>pad  0.106s</title><rect x="1036.50" y="445" width="0.99" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_pad_simple  0.090s</title><rect x="1036.50" y="412" width="0.73" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_set_reflect_both  0.008s</title><rect x="1038.03" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_as_pairs  0.003s</title><rect x="1038.17" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>gaussian_filter  0.090s</title><rect x="1038.29" y="445" width="0.72" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>gaussian_filter1d  0.037s</title><rect x="1038.29" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_get_output  0.023s</title><rect x="1038.92" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_normalize_sequence  0.013s</title><rect x="1039.31" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_check_axes  0.009s</title><rect x="1039.53" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>listcomp  0.005s</title><rect x="1039.68" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>enrich  0.082s</title><rect x="1039.81" y="445" width="0.60" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>abs  0.043s</title><rect x="1039.81" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>zeros_like  0.038s</title><rect x="1040.53" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_get_output  0.075s</title><rect x="1041.20" y="445" width="0.47" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>zeros  0.043s</title><rect x="1041.20" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_name_get  0.026s</title><rect x="1041.94" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>isinstance  0.005s</title><rect x="1042.38" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_median_slices  0.054s</title><rect x="1042.48" y="445" width="0.11" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>listcomp  0.025s</title><rect x="1042.48" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>abs  0.021s</title><rect x="1042.90" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>pad  0.008s</title><rect x="1043.25" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>vocal_mask  0.034s</title><rect x="1043.39" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>unit  0.020s</title><rect x="1043.39" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>blur  0.008s</title><rect x="1043.72" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>maximum_filter1d  0.003s</title><rect x="1043.85" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>_gaussian_kernel1d  0.034s</title><rect x="1043.96" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>arange  0.027s</title><rect x="1043.96" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>sum  0.007s</title><rect x="1044.42" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>broadcast_to  0.031s</title><rect x="1044.53" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>_broadcast_to  0.031s</title><rect x="1044.53" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_amin  0.022s</title><rect x="1045.05" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>reduce  0.022s</title><rect x="1045.05" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>blur  0.022s</title><rect x="1045.42" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>gaussian_filter  0.022s</title><rect x="1045.42" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>evaluate  0.022s</title><rect x="1045.79" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>abs  0.020s</title><rect x="1045.79" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_all  0.021s</title><rect x="1046.16" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>reduce  0.021s</title><rect x="1046.16" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_execute_1D  0.021s</title><rect x="1046.52" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>c2r  0.010s</title><rect x="1046.52" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>array_namespace  0.007s</title><rect x="1046.69" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>r2c  0.003s</title><rect x="1046.80" y="412" width="0.08" height="31" rx="2" fill="#fb94a8"/>
+</g>
+<g><title>listcomp  0.018s</title><rect x="1046.87" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>constant  0.008s</title><rect x="1046.87" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>min  0.004s</title><rect x="1047.00" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>unit  0.017s</title><rect x="1047.17" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>clip  0.015s</title><rect x="1047.17" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_name_get  0.016s</title><rect x="1047.46" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_name_includes_bit_suffix  0.011s</title><rect x="1047.46" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_kind_name  0.004s</title><rect x="1047.65" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>_wrapreduction  0.014s</title><rect x="1047.73" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>reduce  0.014s</title><rect x="1047.73" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>sliding_window_view  0.014s</title><rect x="1047.97" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>as_strided  0.008s</title><rect x="1047.97" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>sum  0.014s</title><rect x="1048.21" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_sum  0.012s</title><rect x="1048.21" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>max  0.014s</title><rect x="1048.45" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>_amax  0.012s</title><rect x="1048.45" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>issubdtype  0.012s</title><rect x="1048.68" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>issubclass_  0.011s</title><rect x="1048.68" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_normalize_sequence  0.011s</title><rect x="1048.87" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>iterable  0.007s</title><rect x="1048.87" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>isinstance  0.003s</title><rect x="1049.00" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>irfft  0.010s</title><rect x="1049.05" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>_execute_1D  0.010s</title><rect x="1049.05" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_asfarray  0.010s</title><rect x="1049.23" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>array  0.006s</title><rect x="1049.23" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>newbyteorder  0.002s</title><rect x="1049.33" y="412" width="0.08" height="31" rx="2" fill="#f3d09e"/>
+</g>
+<g><title>__instancecheck__  0.010s</title><rect x="1049.40" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_abc_instancecheck  0.010s</title><rect x="1049.40" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_name_includes_bit_suffix  0.009s</title><rect x="1049.56" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>issubdtype  0.009s</title><rect x="1049.56" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_frames  0.008s</title><rect x="1049.72" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>sliding_window_view  0.006s</title><rect x="1049.72" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_broadcast_to  0.008s</title><rect x="1049.85" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>any  0.002s</title><rect x="1049.85" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>lambda  0.007s</title><rect x="1049.98" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>clip  0.007s</title><rect x="1049.98" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>__subclasscheck__  0.006s</title><rect x="1050.10" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>_abc_subclasscheck  0.006s</title><rect x="1050.10" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_quantile  0.006s</title><rect x="1050.21" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>partition  0.003s</title><rect x="1050.21" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_median_nancheck  0.006s</title><rect x="1050.32" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>take  0.006s</title><rect x="1050.32" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>extend  0.006s</title><rect x="1050.42" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>iter_child_nodes  0.006s</title><rect x="1050.42" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>__ua_function__  0.006s</title><rect x="1050.52" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>irfft  0.004s</title><rect x="1050.52" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>iterable  0.006s</title><rect x="1050.63" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>iter  0.006s</title><rect x="1050.63" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_workers  0.006s</title><rect x="1050.73" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>getattr  0.006s</title><rect x="1050.73" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_ureduce  0.006s</title><rect x="1050.83" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_median  0.004s</title><rect x="1050.83" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>iter_child_nodes  0.005s</title><rect x="1050.92" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>iter_fields  0.003s</title><rect x="1050.92" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>any  0.005s</title><rect x="1051.00" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>parse  0.004s</title><rect x="1051.08" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>compile  0.004s</title><rect x="1051.08" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>isrealobj  0.004s</title><rect x="1051.15" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>iscomplexobj  0.004s</title><rect x="1051.15" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_pad_simple  0.004s</title><rect x="1051.23" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>empty  0.003s</title><rect x="1051.23" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_as_pairs  0.004s</title><rect x="1051.30" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>issubclass_  0.004s</title><rect x="1051.36" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>issubclass  0.004s</title><rect x="1051.36" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>constant  0.004s</title><rect x="1051.43" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>isinstance  0.004s</title><rect x="1051.43" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_wrapreduction_any_all  0.003s</title><rect x="1051.49" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_abc_instancecheck  0.003s</title><rect x="1051.55" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>__subclasscheck__  0.003s</title><rect x="1051.55" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>isinstance  0.003s</title><rect x="1051.60" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>__instancecheck__  0.003s</title><rect x="1051.60" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>rfft  0.003s</title><rect x="1051.66" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>_execute_1D  0.003s</title><rect x="1051.66" y="412" width="0.08" height="31" rx="2" fill="#fab99e"/>
+</g>
+<g><title>_quantile_ureduce_func  0.003s</title><rect x="1051.70" y="445" width="0.08" height="31" rx="2" fill="#ffa973"/>
+</g>
+<g><title>walk  0.003s</title><rect x="1051.75" y="445" width="0.08" height="31" rx="2" fill="#ffc98b"/>
+</g>
+<g><title>genexpr  0.003s</title><rect x="1051.79" y="445" width="0.08" height="31" rx="2" fill="#ed8674"/>
+</g>
+<g><title>Total  59.992s</title><rect x="36.00" y="478" width="1015.80" height="31" rx="2" fill="#baaeff"/>
+<text x="41" y="499" style="font-size:12px;fill:#141521;font-weight:600">Total  59.992s</text>
+</g>
+<text x="36" y="537" style="font-size:15px;fill:#c3cbe3;font-weight:600">Stage durations</text>
+<g><title>study  3.085s</title><rect x="36.00" y="548" width="51.48" height="31" rx="2" fill="#7dcdd9"/>
+</g>
+<g><title>context  7.169s</title><rect x="88.28" y="548" width="120.68" height="31" rx="2" fill="#85cddd"/>
+<text x="93.27743917035782" y="569" style="font-size:12px;fill:#141521;font-weight:600">context  7.169s</text>
+</g>
+<g><title>render  49.084s</title><rect x="209.75" y="548" width="830.96" height="31" rx="2" fill="#7ee1bc"/>
+<text x="214.7525842895507" y="569" style="font-size:12px;fill:#141521;font-weight:600">render  49.084s</text>
+</g>
+<g><title>evaluate  0.654s</title><rect x="1041.52" y="548" width="10.29" height="31" rx="2" fill="#abe4bf"/>
+</g>
+<text x="36" y="602" style="font-size:14px;fill:#b3bace;font-weight:400">study 3.09 s    ·    context 7.17 s    ·    render 49.08 s    ·    evaluate 0.65 s</text>
+<text x="36" y="658" style="font-size:20px;fill:#fff;font-weight:600">How to read this two-level flame graph</text>
+<text x="36" y="692" style="font-size:15px;fill:#c9d2ec;font-weight:400">Widths use the same elapsed-time scale. Each peach block is a function’s exclusive time within an orange direct caller.</text>
+<text x="36" y="721" style="font-size:15px;fill:#c9d2ec;font-weight:400">Hover for timing. The green row shows elapsed time by stage. Evaluation uses the first 25 seconds. Decode and model calls are excluded.</text>
+<text x="36" y="750" style="font-size:15px;fill:#c9d2ec;font-weight:400">Working set is sampled at 5 ms requests. Paging, cache state and other workloads affect the measurements. RAM is not inferred from widths.</text>
+<text x="36" y="779" style="font-size:15px;fill:#c9d2ec;font-weight:400">For this recording, the optimized result matched all eight original float32 layers byte for byte. This measures performance, not isolation quality.</text>
+</svg>
