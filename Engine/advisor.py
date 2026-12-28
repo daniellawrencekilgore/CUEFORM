@@ -1,5 +1,5 @@
 """CLI program generation from acoustic statistics, with optional measured review."""
-import time,json, os, shutil, subprocess, tempfile, threading, math
+import sys,time,json, os, shutil, subprocess, tempfile, threading, math
 from pathlib import Path
 MODELS={'opus':'claude-opus-5-6','sonnet':'claude-sonnet-5-6','fable':'claude-fable-5-2','astra':'gpt-6.3-astra'}
 cancelled=threading.Event()
@@ -54,7 +54,9 @@ def generate(prompt,request):
     progress=request.get('progress',lambda *a:None)
     progress('Checking '+('Codex' if model=='astra' else 'Claude Code')+' sign-in…')
     if model not in MODELS or effort not in (('low','medium','high','xhigh','max') if model=='astra' else ('low','medium','high')):raise ValueError('Unsupported selection')
-    with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as d:
+    # A signed desktop bundle may be read-only. Work outside it.
+    base=None if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(dir=base) as d:
         cli='codex' if model=='astra' else 'claude'
         path=ready(cli,d)
         fallback=False

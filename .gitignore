@@ -22,3 +22,5 @@ Thumbs.db
 *-samples.json
 /CUEFORM.lnk
 /CUEFORM.app/
+/desktop/build/
+/desktop/out/

@@ -12,7 +12,8 @@ import hashlib,importlib.util
 def installation():
     # A launcher must never reconnect to an older checkout on the same PC.
     h=hashlib.sha256(os.fsencode(ROOT))
-    for file in ('CUEFORM.html','qstudio.py','spectral.py','advisor.py'):
+    files=('CUEFORM.html','CUEFORM.png') if getattr(sys,'frozen',False) else ('CUEFORM.html','qstudio.py','spectral.py','advisor.py')
+    for file in files:
         st=(ROOT/file).stat()
         h.update(f'{st.st_size}:{st.st_mtime_ns}'.encode())
     return h.hexdigest()[:20]
@@ -240,6 +241,14 @@ def save_result(name,info,body,n,event):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def parse_request(self):
+        if not super().parse_request():return False
+        # The packaged studio is private to the window that started it.
+        secret=getattr(self.server,'desktop_secret',None)
+        if secret and self.headers.get('X-Cueform-Window')!=secret:
+            self.send_error(403)
+            return False
+        return True
     def log_message(self,*a): pass
     def send_error(self,code,message=None,explain=None):
         # If Windows aborts a socket with an upload in flight, Chrome can
@@ -449,6 +458,49 @@ def main():
         try:server.serve_forever()
         except KeyboardInterrupt:pass
 
+def desktop():
+    global cache
+    config=json.loads(sys.stdin.buffer.readline(16384))
+    if config.get('check'):
+        import faulthandler
+        faulthandler.dump_traceback_later(20)
+    secret=config['secret']
+    if not re.fullmatch('[a-f0-9]{64}',secret):raise ValueError('Bad launch ticket')
+    home=Path(config['home'])
+    home.mkdir(exist_ok=True,parents=True)
+    cache=home/'Saved analyses'
+    # Prefer the same origin after restart to preserve the browser database.
+    for port in range(18871,18891):
+        try:
+            server=StudioServer(('127.0.0.1',port),Handler)
+            break
+        except OSError:pass
+    else:raise OSError('No local port available')
+    with server:
+        server.desktop_secret=secret
+        server.addr='127.0.0.1:'+str(port)
+        server.last=time.monotonic()
+        def watch():
+            # EOF also closes the engine if the parent crashes.
+            os.read(sys.stdin.fileno(),1)
+            if active:active[1].set()
+            server.shutdown()
+        print(json.dumps({'port':port,'key':key}),flush=True)
+        def prepare():
+            if not load_science():
+                print('ENGINE_FAILED',flush=True)
+                server.shutdown()
+                return
+            if config.get('check'):faulthandler.cancel_dump_traceback_later()
+            print('ENGINE_READY',flush=True)
+            watch()
+        threading.Thread(target=prepare,daemon=True).start()
+        server.serve_forever(poll_interval=.15)
+        if lock.acquire(timeout=3):lock.release()
+
 if __name__=='__main__':
+    if getattr(sys,'frozen',False):
+        desktop()
+        sys.exit(0)
     try:main()
     except Exception as exc:notify('Could not start the local studio. Check Python, extracted files and local port access. '+type(exc).__name__)

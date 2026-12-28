@@ -1,0 +1,11 @@
+{
+  "name": "cueform",
+  "productName": "CUEFORM",
+  "version": "4.3.0",
+  "description": "CUEFORM desktop audio studio",
+  "private": true,
+  "main": "main.cjs",
+  "devDependencies": {
+    "@electron/packager": "20.3.1"
+  }
+}
