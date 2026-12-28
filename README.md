@@ -2,36 +2,31 @@
 
 # CUEFORM
 
-Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM runs on macOS and Windows in a browser connected to a local Python service.
+Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM opens in its own desktop window on Windows and macOS. The audio engine and interface are included. No Python, Node.js or separate browser installation is needed.
 
 ![Studio showing the seven demo channels and the bass mixer](docs/studio.png)
 
-**[Download CUEFORM for Mac and Windows](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip)** · [Install with an AI assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md)
-
 ## Get started
 
-Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together. Installation creates the app icon in that folder. Nothing is pinned automatically. The studio opens in a browser tab with the same icon.
+**[Download CUEFORM Desktop](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)**
 
-### macOS
+| System | Download | Open |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.0/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
+| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.0/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.0/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
 
-In Terminal, change to the extracted folder containing `Install.py` and run the following commands. You can type `cd ` and drag the folder into Terminal to insert the path.
+Check **About This Mac** if you are unsure which Mac to choose. Use the release assets above for the desktop app. GitHub's green Code button downloads source files.
 
-```sh
-python3 Install.py
-open CUEFORM.app
-```
+**First launch.** This community build has no Windows publisher certificate or Apple Developer ID notarization. Windows may warn and macOS may block it. Verify the origin and checksums, respect your security settings, and use the [source option](#optional-source-installation) if your system blocks the app. No account is needed for the demo or local filters.
 
-The installer creates **CUEFORM.app** in this folder. Double-click its purple icon in Finder, or drag the icon to the Dock to pin it. Keep the app in its folder. If the launcher is unavailable, run `bash "OPEN CUEFORM.command"` in the same folder and leave Terminal open while working. CUEFORM opens Chrome when installed in Applications, or falls back to your default browser. The launcher is built locally and is not a signed or notarized distribution. Review the scripts before running them.
-
-### Windows
-
-In a terminal in the extracted folder, run `py -3 Install.py` (or `python Install.py` with a compatible Python). Double-click the purple **CUEFORM** shortcut created in the extracted folder. You can copy that shortcut to your desktop. If you move the folder, run the installer again. **OPEN CUEFORM.cmd** is the fallback.
+[Install with an assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md) · [Build desktop from source](desktop/README.md)
 
 ### Try the mixer
 
 Click **Play**, choose **Drop I**, and try **Low rider**. Compare **A Original** with **B Remix**. Solo Keys & pad in Studio, open Spectrum, then click the violet bass strand in Soul and turn its level down. Use **Export** to save a stereo WAV.
 
-**Afterglow** is the built-in practice track. Your browser synthesizes seven parts locally at 125 BPM. Try kick, snare, hats, 808 bass, keys, a high stab and texture without any AI usage. The LinkedIn walkthrough uses Gym Monster, which is not distributed in this repository. Switch between Graphite, Prism Glass and Y2K from the top bar or press L. Browsers with View Transitions use the demo's left-to-right wipe unless reduced motion is enabled.
+**Afterglow** is the built-in practice track. The app synthesizes seven parts locally at 125 BPM. Try kick, snare, hats, 808 bass, keys, a high stab and texture without any AI usage. The LinkedIn walkthrough uses Gym Monster, which is not distributed in this repository. Switch between Graphite, Prism Glass and Y2K from the top bar or press L. The desktop app uses the demo's left-to-right wipe unless reduced motion is enabled.
 
 ## Use your own recording
 
@@ -57,20 +52,44 @@ Install the official [Codex CLI](https://developers.openai.com/codex/cli/) or [C
 
 A model proposes a recording-specific set of equations based on timing, frequency, pitch, attacks and stereo position. CUEFORM validates the restricted expressions and applies them locally. It checks overlap and whether the layers recombine. Separation is approximate. Quiet or similar parts can merge, and a clean sum does not guarantee clean solos. The app does not download pretrained separation weights.
 
-Model results are stored in **Saved analyses** beside the app. Browser storage can also hold local results and folder permissions. These files contain audio. Keep them private and clear saved results in the app on shared devices. The service uses a local address and exits after about ten idle minutes without a connected tab or active job.
+Desktop keeps saved audio in your user account, under `%APPDATA%\CUEFORM` on Windows or `~/Library/Application Support/CUEFORM` on macOS. **Saved analyses** contains provider results and **Profile** contains local storage and preferences. Keep both private. Export your mix before leaving a recording. The local service is restricted to this app window and exits when you quit. No website or public server is needed.
+
+Upgrading from the source build? With CUEFORM closed, copy your own saved `.cfa` files from the original **Saved analyses** folder into the desktop **Saved analyses** folder. Keep the originals and avoid overwriting existing results. Local browser storage does not migrate automatically. Reselect the original recording and wait for **Show layers** before requesting a fresh analysis.
 
 ## Troubleshooting
 
 - **CLI unavailable** — Check login and model access, or try Local only. Older CLIs may lack native audio input or model confirmation.
 - **Slow analysis** — Start with a short passage and Medium. Review may make a second request. Cancellation cannot reverse already submitted usage.
-- **Blank Soul view** — Enable hardware acceleration, reopen Chrome and check WebGL 2. Studio and Spectrum remain usable.
+- **Blank Soul view** — Check graphics acceleration and WebGL 2 support, then reopen CUEFORM. Studio and Spectrum remain usable.
 - **No Python launcher** — Install [64-bit Python](https://www.python.org/downloads/) or run the installer with an existing compatible `python`. For an offline demo only, open `Engine/CUEFORM.html` directly.
 - **Moving computers** — Extract a clean copy and rerun the installer. Keep saved analyses separate and never upload your Runtime folder.
+
+## Optional source installation
+
+The original browser edition is available for developers. The steps below apply only to the source ZIP.
+
+Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together. Installation creates the app icon in that folder. Nothing is pinned automatically. The studio opens in a browser tab with the same icon.
+
+### macOS from source
+
+In Terminal, change to the extracted folder containing `Install.py` and run the following commands. You can type `cd ` and drag the folder into Terminal to insert the path.
+
+```sh
+python3 Install.py
+open CUEFORM.app
+```
+
+The installer creates **CUEFORM.app** in this folder. Double-click its purple icon in Finder, or drag the icon to the Dock to pin it. Keep the app in its folder. If the launcher is unavailable, run `bash "OPEN CUEFORM.command"` in the same folder and leave Terminal open while working. CUEFORM opens Chrome when installed in Applications, or falls back to your default browser. The launcher is built locally and is not a signed or notarized distribution. Review the scripts before running them.
+
+### Windows from source
+
+In a terminal in the extracted folder, run `py -3 Install.py` (or `python Install.py` with a compatible Python). Double-click the purple **CUEFORM** shortcut created in the extracted folder. You can copy that shortcut to your desktop. If you move the folder, run the installer again. **OPEN CUEFORM.cmd** is the fallback.
 
 ## Project map
 
 | Location | Purpose |
 | --- | --- |
+| `desktop/` | Standalone window, packaging and offline launch test |
 | `Engine/CUEFORM.html` | Browser app, Web Audio mixer, visualizations and built-in demo |
 | `Engine/qstudio.py` | Local server, analysis orchestration and cache |
 | `Engine/advisor.py` | Provider authentication checks and one-shot requests |
