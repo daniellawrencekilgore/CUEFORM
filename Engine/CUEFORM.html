@@ -11,7 +11,25 @@ nav,.tab{border-radius:13px;border:1px solid var(--line);padding:4px;background:
 #rows{flex:1;display:grid;grid-template-rows:repeat(7,1fr)}.row:last-child{border:0}.row.selected,.pick{background:color-mix(in srgb,var(--c) 8%,transparent);box-shadow:inset 3px 0 var(--c)}.strip{padding:6px 12px 6px 17px;cursor:pointer}.strip .flex{gap:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}.name{font-size:13px;font-weight:600;flex:1}.tiny{font:600 11px inherit;font-size:10px;padding:4px;width:24px;border-radius:6px;color:var(--mut)}button.hot{background:var(--c);color:#10121c}.lane{height:100%;width:100%;position:relative;cursor:crosshair;overflow:hidden}.lane canvas,#scene{position:absolute;width:100%;height:100%;inset:0}.lane.off{opacity:.16}#needle{pointer-events:none;position:absolute;top:50px;bottom:0;width:1px;background:var(--fg);box-shadow:0 0 6px #fff6}#needle:before{content:'';position:absolute;left:-4px;border:5px solid transparent;border-top:7px solid var(--fg)}
 input[type=range]{appearance:none;display:block;width:100%;background:transparent;height:16px;margin:3px 0;cursor:pointer;accent-color:var(--c)}input::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--pct),var(--line) var(--pct))}input::-webkit-slider-thumb{appearance:none;background:var(--fg);height:10px;width:10px;border-radius:50%;margin-top:-3.5px;box-shadow:0 0 5px #0005}.strip input{margin-bottom:0}
 aside{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}#channelTop{font-size:19px;font-weight:600;letter-spacing:-.6px}aside .flex{justify-content:space-between}output{color:var(--c);font-size:12px}.light output{color:var(--fg)}.divider{border-top:1px solid var(--line);padding-top:13px}#meter{height:5px;background:var(--line);border-radius:6px;overflow:hidden}#meter div{height:100%;background:var(--c)}footer{justify-content:space-between;padding:15px 0;flex-wrap:wrap}#seek{--c:var(--hi);flex:1;min-width:95px}#vis{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#171833,#060710 75%);color:white;min-height:350px}#scene{touch-action:none;cursor:grab}.hud{position:absolute;top:17px;left:20px;pointer-events:none;line-height:1.8;color:#b8bad2}.hud b{color:#fff;font-size:16px}#channels{padding:7px;gap:3px;flex-wrap:wrap}#channels button{flex:1;padding:8px 3px;font-size:11px;white-space:nowrap}#channels i{margin-right:5px}#resetView{position:absolute;right:13px;top:13px}.viz #head{grid-template-columns:118px 1fr}.viz #head .caps{font-size:9px}
-dialog{max-width:min(540px,94vw);max-height:88vh;overflow:auto;color:var(--fg);padding:28px;line-height:1.6}dialog::backdrop{background:#030510a8;backdrop-filter:blur(12px)}dialog button{margin:4px}dialog p{color:var(--mut)}h2{letter-spacing:-.8px;margin:0}#splash{position:fixed;inset:0;background:#090b11;color:white;display:grid;place-content:center;text-align:center;z-index:10}#splash b{font-size:40px;letter-spacing:6px}#splash p{color:#b4a3ff}#splash progress{margin:auto;accent-color:#b4a3ff} [hidden]{display:none!important}
+dialog{max-width:min(540px,94vw);max-height:88vh;overflow:auto;color:var(--fg);padding:28px;line-height:1.6}dialog::backdrop{background:#030510a8;backdrop-filter:blur(12px)}dialog button{margin:4px}dialog p{color:var(--mut)}h2{letter-spacing:-.8px;margin:0}#splash{position:fixed;inset:0;z-index:1000;isolation:isolate;overflow:auto;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 43%,#201637 0,transparent 56%),linear-gradient(160deg,#0d0e19,#090910 70%);
+ color:#f6f4ff;font:500 13px/1.45 system-ui,sans-serif}
+#splash .boot{width:min(282px,76vw);margin:auto;text-align:center;padding:24px 0}
+#splash .halo{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#splash .halo svg{position:absolute;width:100%;height:100%;inset:0;opacity:.62}
+#splash .mark{display:block;width:clamp(84px,18vh,136px);aspect-ratio:1;margin:0 auto 17px;filter:drop-shadow(0 8px 26px #8f53ff3d)}
+#splash .signature{display:block;width:81%;margin:0 auto;height:auto}
+#splash .meter{display:block;width:100%;height:auto;margin:clamp(21px,5vh,40px) 0 10px}
+#progress{transition:clip-path 210ms cubic-bezier(.22,.68,.22,1);clip-path:inset(0 100% 0 0)}
+#splash .status{color:#c7c1da;display:flex;align-items:baseline;justify-content:space-between;font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.02em}
+#splash .value{font-variant-numeric:tabular-nums;color:#e5dcff}
+#splash.failed .meter,#splash.failed .value{display:none}
+#splash.failed .status{margin-top:24px;color:#ffcdc7;overflow-wrap:anywhere;justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+ #splash .halo svg{animation:drift 9s ease-in-out infinite alternate}
+ @keyframes drift{to{transform:translateY(-2.2%) scaleY(1.07);opacity:.84}}
+}
+ [hidden]{display:none!important}
 @media(max-width:1050px){article{--col:174px}#workspace{grid-template-columns:minmax(0,1fr) 196px}.strip{padding:6px 8px}main{padding:0 2vw}nav button{padding:9px}.name{font-size:12px}aside{padding:12px}.tools{padding:14px 0}}
 @media(max-width:820px){#workspace{display:block}aside{margin-top:10px;display:grid;grid-template-columns:1fr 1fr}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}#sections button{font-size:10px;padding-left:2px}#transport{order:3;width:100%;justify-content:center}article{--col:148px}.strip .dot{display:none}.strip .flex{gap:3px}.tiny{width:20px}.viz #head{grid-template-columns:0 1fr}.viz #head .caps{overflow:hidden}.tools select{max-width:140px}#channels button{flex-basis:22%}}
 
@@ -340,7 +358,19 @@ html.changing-look :is(button,select,.row,.lane){transition:none!important}
 ::view-transition-new(root){animation:revealLook 440ms cubic-bezier(.333,0,.667,1) both}
 @media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
 </style>
-<body data-skin="graphite"><div id="splash"><b>CUEFORM</b><p id="load">Decoding the recording</p><progress id="progress" max="8" value="0"></progress></div>
+<body data-skin="graphite"><div id="splash"><div class="halo" aria-hidden="true">
+<svg viewBox="0 0 1440 820" preserveAspectRatio="none" fill="none">
+<defs><linearGradient id="veil"><stop stop-color="#6148be" stop-opacity=".04"/><stop offset=".18" stop-color="#9f83ff" stop-opacity=".43"/><stop offset=".4" stop-color="#6f48cc" stop-opacity="0"/><stop offset=".6" stop-color="#835efd" stop-opacity="0"/><stop offset=".84" stop-color="#b09bff" stop-opacity=".37"/><stop offset="1" stop-color="#6747bb" stop-opacity=".08"/></linearGradient></defs>
+<g id="traces" stroke="url(#veil)" stroke-width=".85"></g></svg></div>
+<div class="boot">
+<img class="mark" src="CUEFORM.png" alt="">
+<svg class="signature" viewBox="0 0 676 76" role="img" aria-label="CUEFORM"><use href="#word" width="676" height="76"/></svg>
+<svg class="meter" viewBox="0 0 282 36" role="progressbar" aria-label="Audio preparation" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+<defs><linearGradient id="meterFill"><stop stop-color="#797dfc"/><stop offset=".47" stop-color="#c5a5ff"/><stop offset="1" stop-color="#ffe2ff"/></linearGradient></defs>
+<g stroke="#48405c"><path id="signalBars" style="stroke:inherit" stroke-width="2" stroke-linecap="round"/></g>
+<use href="#signalBars" id="progress" stroke="url(#meterFill)"/></svg>
+<div class="status"><span id="load" role="status">Preparing audio</span><span class="value" aria-hidden="true">0%</span></div>
+</div></div>
 <header><div class="flex"><div id="brand"></div><svg id="word" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 76" role="img" aria-label="CUEFORM">
 <defs><linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f0f3ff"/><stop offset=".56" stop-color="#b2b4c6"/><stop offset="1" stop-color="#ecebf7"/></linearGradient><linearGradient id="violet" x2="0" y2="1"><stop stop-color="#e4bdff"/><stop offset=".6" stop-color="#af7bff"/><stop offset="1" stop-color="#8f55f4"/></linearGradient></defs>
 <g fill="none" stroke="url(#alloy)" stroke-width="13" stroke-linejoin="round"><path d="M92 13H31Q11 13 11 38T31 63H92 M111 6V43Q111 63 130 63H161Q180 63 180 43V6 M203 13H272 M203 63H272 M292 70V13H365 M293 38H355 M403 13H437Q457 13 457 38T437 63H403Q382 63 382 38T403 13 M481 70V13H536Q551 13 551 27T536 41H481 M515 41L552 69 M575 70V13L617 52L659 13V70"/></g><path fill="url(#violet)" d="M205 31H271L267 45H201Z"/></svg>
@@ -1072,7 +1102,7 @@ function rebuild(){
  row.lastChild.onclick=e=>{choose(i);seekTo(e.offsetX/e.target.clientWidth*duration)};$('rows').append(row)
  let b=document.createElement('button');b.style.setProperty('--c',colors[i]);b.innerHTML='<i class="dot"></i>'+n;b.onclick=()=>choose(i);$('channels').append(b)})
 }
-function setup(){rebuild();$('seek').max=duration;ready=true;choose(sel);render();$('splash').hidden=true;startLab();startShelf();requestAnimationFrame(frame);requestAnimationFrame(intro)
+function setup(){rebuild();$('seek').max=duration;ready=true;choose(sel);render();bootReady();startLab();startShelf();requestAnimationFrame(frame);requestAnimationFrame(intro)
 }
 $('play').onclick=()=>playing?(stopTour(),halt()):run();$('home').onclick=()=>seekTo(0);$('seek').oninput=e=>seekTo(+e.target.value)
 $('speed').onchange=e=>reset(()=>rate=+e.target.value)
@@ -2039,14 +2069,38 @@ function bassMidi(){
  let n=bytes.length
  return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,n>>>24,n>>>16,n>>>8,n,...bytes])
 }
+// Decorative traces. Only completed audio work advances the foreground.
+$('traces').innerHTML=Array.from({length:27},(_,i)=>
+ '<path d="M-50 '+(445+i*6)+' C205 '+(130+i*12)+' 245 '+(665-i*5)+' 595 397 S1070 '+(120+i*16)+' 1490 '+(480-i*7)+'"/>').join('')
+$('signalBars').setAttribute('d',Array.from({length:63},(_,i)=>{
+ const h=1+Math.sin(i*Math.PI/62)**.7*(2+11*Math.abs(Math.sin(.42*i)*Math.cos(1.09*i)))
+ return 'M'+(1.5+4.5*i)+' '+(18-h).toFixed(2)+'v'+(2*h).toFixed(2)
+}).join(''))
+function bootProgress(done){
+ const pct=Math.round(done*100/8)
+ $('progress').style.clipPath='inset(0 '+(100-pct)+'% 0 0)'
+ $('progress').parentNode.setAttribute('aria-valuenow',pct)
+ document.querySelector('#splash .value').textContent=pct+'%'
+}
+function bootReady(){
+ const cover=$('splash')
+ bootProgress(8)
+ cover.style.pointerEvents='none'
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!cover.animate){cover.hidden=true;return}
+ cover.animate([{opacity:1},{opacity:0}],{duration:225,easing:'ease-out'}).finished.then(()=>cover.hidden=true)
+}
+function bootError(e){
+ $('splash').classList.add('failed')
+ $('load').textContent='Could not open the studio. '+e.message
+}
 async function init(){
- $('load').textContent='Preparing the seven demo channels'
+ $('load').textContent='Preparing audio'
  await new Promise(resolve=>requestAnimationFrame(resolve))
  buf.push(...makeRack())
- for(let i=0;i<7;i++){peaks[i]=stats(buf[i]);$('progress').value=i+1}
+ for(let i=0;i<7;i++){peaks[i]=stats(buf[i]);bootProgress(i+1);if(i===2||i===5)await new Promise(resolve=>requestAnimationFrame(resolve))}
  curves=measure(buf,0)
  duration=buf[0].duration;cuts[9]=buf[0].length;setup()
 }
 
-init().catch(e=>$('load').textContent='Audio decoding failed · '+e.message)
+init().catch(bootError)
 </script></body></html>
