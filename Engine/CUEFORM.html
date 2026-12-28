@@ -1460,7 +1460,7 @@ function remux(bytes,wavBytes){
 let custom=false,videoFile=null,movieURL='',worker=null,rec=null,busy=false,aborter=null,step=-1,target,returnView,restoreFocus,sourceName='',cues=[],isCenter=false
 const tips=[
  ['transport','Welcome to CUEFORM','Press Space to play the demo. This tour follows your sound from the mixer to the sculpture.'],
- ['modelBtn','Choose your analysis','Choose a model and effort for your next file. Astra listens to the audio. Claude uses measurements only. Local only uses offline filters. Saved audio reopens automatically. Click Analyze for new audio.'],
+ ['modelBtn','Choose your analysis','Choose a model and effort for your next file. Astra listens to the audio. Claude uses measurements only. Local only uses offline filters. Choose Show layers for saved audio. Click Analyze for new audio.'],
  ['connect','Connect your folder','Choose a folder of songs, recordings or videos. Your files stay in place.'],
  ['songs','Choose a sound','Pick a file from the list or try a demo. Use ↻ to refresh the folder.'],
  ['.strip','Studio — Manipulate sound','Solo a layer with S, mute it with M, or select its name to adjust volume, pan and EQ.'],
@@ -1732,12 +1732,12 @@ async function loadMedia(file,path="",confirmed=false,digest='',saved=null){
  if(session!==job)return
  let layers,labels
  if(saved&&!saved.disk){
- if(saved.length!==n||(saved.layers||saved.audio).length!==saved.labels.length)throw Error('Saved result incomplete. Select Analyze to run again.')
+ if(saved.length!==n||(saved.layers||saved.audio).length!==saved.labels.length)throw Error('Saved result incomplete. Reselect the file to check storage.')
  labels=saved.labels.slice();method=saved.method;Object.assign(plan,saved.plan)
  layers=saved.layers?.slice()||[]
  if(!saved.layers)for(const blob of saved.audio){
  if(session!==job)return
- if(blob.size!==8*n)throw Error('Saved audio incomplete. Select Analyze.')
+ if(blob.size!==8*n)throw Error('Saved audio incomplete. Reselect the file to check storage.')
  note('Restoring saved layer '+(layers.length+1)+' of '+saved.audio.length+'…')
  const b=ctx.createBuffer(2,n,R)
  for(let channel=0;channel<2;channel++){
@@ -1753,7 +1753,7 @@ async function loadMedia(file,path="",confirmed=false,digest='',saved=null){
   note('Opening saved layers from this computer…')
   const [,,k,e,review]=saved.disk.cacheKey.split('/')
   const r=await diskRequest('restore',digest,k,e,review==='true')
-  if(!r.ok||!r.headers.get('content-type').includes('octet-stream'))throw Error('Saved layers unavailable. Select Analyze to start again.')
+  if(!r.ok||!r.headers.get('content-type').includes('octet-stream'))throw Error('Saved layers unavailable. Retry Show layers or reselect the recording to check storage.')
   result=await readProgram(r,master)
   if(result.meta.cacheKey!==saved.disk.cacheKey||result.meta.length!==n)throw Error('Saved recording has changed.')
   plan.seconds=result.meta.elapsed;plan.request=(k==='astra'?'Codex':'Claude Code')+' · '+modelUsed(result.meta)+' · '+e

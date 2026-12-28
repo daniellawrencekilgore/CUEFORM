@@ -334,6 +334,13 @@ class Handler(BaseHTTPRequestHandler):
                 except (BrokenPipeError,ConnectionResetError):pass
             return
         if self.path!='/'+key+'/engineer' or not load_science():return self.send_error(403)
+        # Reject invalid headers before reserving the single analysis slot.
+        try:n=int(self.headers.get('Content-Length',0))
+        except ValueError:return self.send_error(400)
+        if n<35280 or n>300*44100*8 or n%8:return self.send_error(413)
+        req=dict(model=self.headers.get('X-Model'),effort=self.headers.get('X-Effort'),fallback=self.headers.get('X-Fallback')=='yes',refine=self.headers.get('X-Review')=='yes',video=self.headers.get('X-Video')=='yes')
+        if req['model'] not in advisor.MODELS or req['effort'] not in (['low','medium','high','xhigh','max'] if req['model']=='astra' else ['low','medium','high']):return self.send_error(400)
+        if (req['model']=='astra' or req['fallback']) and self.headers.get('X-Attach-Audio')!='yes':return self.send_error(400)
         if not lock.acquire(False):return self.send_error(409)
         event=threading.Event()
         status=('Reading the recording…',None,time.monotonic(),False)
@@ -341,12 +348,6 @@ class Handler(BaseHTTPRequestHandler):
         sent=False
         try:
             self.connection.settimeout(120)
-            try:n=int(self.headers.get('Content-Length',0))
-            except ValueError:return self.send_error(400)
-            if n<35280 or n>300*44100*8 or n%8:return self.send_error(413)
-            req=dict(model=self.headers.get('X-Model'),effort=self.headers.get('X-Effort'),fallback=self.headers.get('X-Fallback')=='yes',refine=self.headers.get('X-Review')=='yes',video=self.headers.get('X-Video')=='yes')
-            if req['model'] not in advisor.MODELS or req['effort'] not in (['low','medium','high','xhigh','max'] if req['model']=='astra' else ['low','medium','high']):return self.send_error(400)
-            if (req['model']=='astra' or req['fallback']) and self.headers.get('X-Attach-Audio')!='yes':return self.send_error(400)
             x=np.empty(n//4,dtype='<f4')
             view=memoryview(x).cast('B')
             for start in range(0,n,1024*1024):
