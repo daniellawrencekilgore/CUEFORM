@@ -14,9 +14,9 @@ Explore a recording in layers, see where the sounds sit, and make your own mix. 
 
 | System | Download | Open |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.1/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
-| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.1/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
-| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.1/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
+| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
 
 Check **About This Mac** if you are unsure which Mac to choose. Use the release assets above for the desktop app. GitHub's green Code button downloads source files.
 

@@ -247,7 +247,7 @@ body.space.cinema #picture{display:none}
 @media(max-width:760px){body.space:not(.cinema) #workspace #inspector.open{position:static;width:100%;max-height:none;margin-top:8px}body.space #workspace:has(#inspector.open) #vis{margin:0}body.space:not(.cinema) #lab{justify-content:center}#shelf,#orbitButtons{justify-content:center}}
 #libraryHelp{max-width:490px;background-color:var(--panel)}#libraryHelp h2{margin:8px 0}
 #busyFolder{margin:0;font-size:14px}
-#shelf select option{color:var(--fg);background:var(--panel)}
+#shelf select option,#shelf select optgroup{color:var(--fg);background:var(--panel)}
 body[data-skin=retro] #shelf select option{color:#e4f7ff;background:#071829}
 body[data-skin=retro] #shelf select option:checked{background:#1169ae;color:white}
 
@@ -430,7 +430,7 @@ html.changing-look :is(button,select,.row,.lane){transition:none!important}
 </div>
 <p class="run"><b>Next analysis</b><span id="nextChoice"></span></p>
 <details><summary>Choosing a file and reusing results</summary>
-<p>Connect a folder and select a recording, or import a single file. Choose Show layers to open saved results locally without a provider call. The app prefers a matching setup, then the most recent available result. New audio waits for Analyze.</p>
+<p>Connect a folder and choose a recording under its folder name, or import a single file. After adding files, use ↻ to refresh. Choose the folder again if asked. Choose Show layers to open saved results locally without a provider call. The app prefers a matching setup, then the most recent available result. New audio waits for Analyze.</p>
 <p>Analyze again runs fresh and replaces the mix after confirmation. Export edits and added sounds first. Score &amp; FX appears when you add a sound.</p>
 <p>Model results use Saved analyses beside the app. Local filters and older results use browser storage. Clearing them leaves original files and the current mix intact.</p>
 <button id="clearSaved">Clear saved audio</button><button id="disconnect">Forget folder</button></details>
@@ -754,8 +754,7 @@ async function savedKeys(){
   r.onerror=()=>no(r.error)
  })
 }
-function keyFor(hash){
- const k=prefs.model
+function keyFor(hash,k=prefs.model){
  return ['listen4',hash,k,k==='local'?'':prefs[k],k!=='local'&&!!prefs.review].join('/')
 }
 async function fingerprintFile(file){
@@ -767,8 +766,9 @@ async function fingerprintFile(file){
 function showPending(){
  $('again').hidden=false
  const saved=pending?.saved
- const label=saved?'Saved locally · no AI call':nextChoice()
- $('again').textContent=saved?'Show layers':pending||!custom?'Analyze':'Analyze again'
+ const label=pending?.reading?'Checking saved layers…':saved?
+  (saved.plan.cacheKey.split('/')[2]==='local'?'Saved local filters':'Saved layers')+' · no AI call':nextChoice()
+ $('again').textContent=pending?.reading?'Checking…':saved?'Show layers':pending||!custom?'Analyze':'Analyze again'
  $('again').disabled=busy||!!pending?.reading||(!pending&&!custom)
  $('saveAgain').disabled=!!pending?.reading
  $('saveAgain').textContent=pending?.saved?'Save & show layers':'Save & analyze…'
@@ -806,19 +806,22 @@ async function selectSource(file,path=''){
    try{const r=await diskRequest('saved',item.digest);if(r.ok)disk=await r.json();else item.checkFailed=true}catch{item.checkFailed=true}
    if(ticket!==selection)return
   }
-  const exact=options.includes(selected)||disk?.cacheKey===selected||hot?.plan.cacheKey===selected
   let latest=-1
   function consider(row,stamp){
-   if(!row||!row.plan||exact&&row.plan.cacheKey!==selected)return
-   if(!result||stamp>latest){result=row;latest=stamp}
+   if(!row?.plan)return
+   // An exact hit wins. Ignore stale keys and keep the latest usable alternative.
+   const match=row.plan.cacheKey===selected, previous=result?.plan.cacheKey===selected
+   if(!result||(match!==previous?match:stamp>latest)){result=row;latest=stamp}
   }
   consider(hot,hot?.plan.savedAt||0)
   if(disk)consider({disk,plan:{cacheKey:disk.cacheKey}},disk.stamp)
-  if(!exact||!result)for(const k of exact?[selected]:options){
+  for(const k of options.sort((a,b)=>Number(b===selected)-Number(a===selected))){
+   if(result?.plan.cacheKey===selected)break
    if(k===hot?.plan.cacheKey)continue
-   const row=await cacheOp('get',k)
+   let row
+   try{row=await cacheOp('get',k)}catch{item.checkFailed=true;continue}
    if(ticket!==selection)return
-   if(!row?.length||row.labels?.length!==row.audio?.length||row.plan?.cacheKey!==k)continue
+   if(!row?.length||!row.labels?.length||row.labels.length!==row.audio?.length||row.plan?.cacheKey!==k){item.checkFailed=true;continue}
    consider(row,row.plan.savedAt||0)
   }
  }catch{item.checkFailed=true}
@@ -1612,6 +1615,7 @@ function folderStore(action,value){
 }
 function updateLibrary(){
  let list=$('songs')
+ list.querySelector('optgroup')?.remove()
  list.length=2
  let selected=extended?'long':'short'
  if(custom){
@@ -1619,7 +1623,17 @@ function updateLibrary(){
  if(index<0){list.add(new Option(sourceName,'active'));selected='active'}
  else selected='f'+index
  }
- for(let [i,item] of filesInFolder.entries())list.add(new Option(item.path,'f'+i))
+ if(filesInFolder.length){
+  const group=document.createElement('optgroup')
+  const first=filesInFolder[0].path
+  const root=linkedDir||!first.includes('/')?'':first.split('/')[0]
+  group.label=(linkedDir?.name||root||'Folder')+' · '+filesInFolder.length
+  for(const [i,item] of filesInFolder.entries()){
+   const name=root&&item.path.startsWith(root+'/')?item.path.slice(root.length+1):item.path
+   group.append(new Option(name,'f'+i))
+  }
+  list.append(group)
+ }
  if(!custom&&recentResult&&(!recentResult.path||!filesInFolder.some(e=>e.path===recentResult.path)))list.add(new Option(recentResult.file.name+' · Recent','recent'))
  if(pending){
  const j=filesInFolder.findIndex(item=>item.path===pending.path)
@@ -1630,6 +1644,7 @@ function updateLibrary(){
  list.title=pending?.file.name||(custom?sourceName:'Afterglow')
  $('connect').textContent=linkedDir||filesInFolder.length?'Change folder':'＋ Folder'
  $('scan').hidden=!linkedDir&&!filesInFolder.length
+ $('connect').title=list.querySelector('optgroup')?.label||'Choose an audio folder'
  $('scan').title=linkedDir?'Refresh '+linkedDir.name:'Choose folder again to refresh'
 }
 function sorter(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true,sensitivity:'base'})}
@@ -1652,22 +1667,26 @@ async function indexDir(handle,ask=false){
  $('scan').hidden=false;$('scan').textContent='…'
  await visit(handle,'',0)
  if(token!==scanToken)return
- if(linkedDir!==handle)currentMedia=''
+ if(linkedDir!==handle){currentMedia='';if(pending?.path)resetPending()}
  linkedDir=handle;filesInFolder=allFiles.sort(sorter);updateLibrary()
  folderStore('put',handle).catch(()=>{})
  if(!filesInFolder.length&&ask)alert('No supported audio or video files found in this folder.')
  }catch(err){if(ask)alert('Folder access failed. '+err.message)}
  finally{if(token===scanToken)$('scan').textContent='↻'}
 }
+// Electron can report AbortError after a confirmed directory selection.
+// Use the system folder input directly on desktop. A real Cancel stays a cancel.
+const useDirectoryHandles=typeof window.showDirectoryPicker==='function'&&!/Electron\//i.test(navigator.userAgent)
 async function chooseDir(){
  if(step===2)tour(3);else if(step>0)tour(-1)
- if(!window.showDirectoryPicker)return $('dirPick').click()
+ if(!useDirectoryHandles)return $('dirPick').click()
  try{await indexDir(await window.showDirectoryPicker({mode:'read',id:'media'}),true)}
  catch(err){if(err.name!=='AbortError')$('dirPick').click()}
 }
 $('connect').onclick=()=>linkedDir&&$('connect').textContent==='Reconnect folder'?indexDir(linkedDir,true):chooseDir()
 $('dirPick').onchange=e=>{
  let files=Array.from(e.target.files);e.target.value='';if(!files.length)return
+ if(pending?.path)resetPending()
  ++scanToken;linkedDir=null;currentMedia='';folderStore('delete').catch(()=>{})
  filesInFolder=files.filter(f=>mediaPattern.test(f.name)).map(f=>({path:f.webkitRelativePath||f.name,get:async()=>f})).sort(sorter)
  updateLibrary();if(!filesInFolder.length)alert('No supported audio or video files found.')
@@ -1699,10 +1718,19 @@ $('songs').onchange=async e=>{
  if(val==='long'||val==='short')return restoreSong(val==='long')
  let entry=filesInFolder[Number(val.slice(1))]
  if(!entry)return
+ // Disable the previous file's action while the directory handle resolves.
+ const ticket=++selection
+ pending={path:entry.path,file:{name:entry.path.split('/').pop()},reading:true}
+ showPending();updateLibrary()
  try{
- let ticket=++selection,file=await entry.get()
- if(ticket===selection)await selectSource(file,entry.path)
- }catch(err){alert('Cannot read this file. Refresh the folder. '+err.message)}
+  const file=await entry.get()
+  if(ticket!==selection)return
+  if(file.size>250000000||rec?.state==='recording')resetPending()
+  await selectSource(file,entry.path)
+ }catch(err){
+  if(ticket!==selection)return
+  resetPending();alert('Cannot read this file. Refresh the folder. '+err.message)
+ }
 
 }
 $('cancelWork').onclick=()=>$('working').close()
@@ -1714,7 +1742,7 @@ function startShelf(){
 
  options();updateLibrary()
  loadGlyphs()
- if(window.showDirectoryPicker)folderStore('get').then(h=>{if(h&&!scanToken)indexDir(h)}).catch(()=>{})
+ if(useDirectoryHandles)folderStore('get').then(h=>{if(h&&!scanToken)indexDir(h)}).catch(()=>{})
 }
 
 function openSource(){describe();if(step>=0)tour(-1);if(playing)halt();note('');panel.showModal()}
@@ -1903,13 +1931,13 @@ async function loadMedia(file,path="",confirmed=false,digest='',saved=null){
  plan.low=plan.bass>=0
  plan.produced=method==='fast'?'Reduced DSP · '+labels.length+' filter groups':'Local spectral program · '+labels.length+(plan.single?' layer':' layers')
  if(session!==job)return
- plan.restored=!!saved;plan.cacheKey=saved?.plan.cacheKey||plan.cacheKey||keyFor(digest)
+ plan.restored=!!saved;plan.cacheKey=saved?.plan.cacheKey||plan.cacheKey||keyFor(digest,method==='fast'?'local':prefs.model)
  if(!saved)plan.savedAt=Date.now()
  if(!saved)plan.seconds=(performance.now()-started)/1000
  let state=saved?'Saved layers · no new call':method==='program'?(plan.ticket?'Audio attached':'Measurements only'):'Offline'
  if(!saved&&!digest)state+=' · storage unavailable'
  if(!saved&&plan.stored)state+=' · saved on disk'
- else if(!saved&&!plan.failed&&digest){
+ else if(!saved&&digest){
  note('Saving layers on this device…')
  try{
  const audio=layers.map(b=>new Blob([b.getChannelData(0),b.getChannelData(1)]))

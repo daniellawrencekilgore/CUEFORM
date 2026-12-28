@@ -70,10 +70,40 @@ let browser
   assert.equal(await ev(()=>sourceName),'A.wav')
   await p.selectOption('#songs','f1');await restore()
   assert.equal(await ev(()=>sourceName),'B.wav')
+  assert.equal(await p.locator('#songs optgroup').count(),1)
+  assert.deepEqual(await p.locator('#songs optgroup option').allTextContents(),['A.wav','B.wav'])
+  // A slow file handle must not leave the previous Analyze action enabled.
+  await ev(()=>{
+   const get=filesInFolder[0].get
+   filesInFolder[0].get=()=>new Promise(resolve=>{window.finishRead=async()=>{filesInFolder[0].get=get;resolve(await get())}})
+  })
+  await p.selectOption('#songs','f0')
+  await wait(()=>!!window.finishRead)
+  assert.equal(await p.locator('#again').innerText(),'Checking…')
+  assert(await p.locator('#again').isDisabled())
+  await p.selectOption('#songs','f1')
+  await ev(()=>window.finishRead())
+  await wait(()=>pending&&!pending.reading)
+  assert.equal(await ev(()=>pending.file.name),'B.wav')
+  assert.equal(await p.locator('#again').innerText(),'Show layers')
+  await click('unselect')
+  // Force one provider failure without sending audio. Accept local processing, then reload.
+  assert.equal(requests,0)
+  await ev(()=>{window.attempts=0;engineer=async()=>{window.attempts++;throw Error('Offline test provider unavailable')}})
+  const third=Buffer.from(wav);third[125]^=13
+  const c={...f,name:'fallback.wav',buffer:third}
+  await click('source');await p.setInputFiles('#file',c);await wait(()=>pending&&!pending.reading)
+  assert.equal(await p.locator('#again').innerText(),'Analyze')
+  await click('again');await wait(()=>sourceName==='fallback.wav'&&!busy&&!pending)
+  assert.equal(await ev(()=>window.attempts),1)
+  assert(await ev(()=>mixPlan.failed&&mixPlan.cacheKey.endsWith('/local//false')))
+  await p.reload();await wait(()=>ready);await ev(()=>{if(step>=0)tour(-1);prefs.model='opus'})
+  await click('source');await p.setInputFiles('#file',c);await restore()
+  assert(await ev(()=>mixPlan.failed&&engine==='fast'))
  }finally{
   for(const name of ['A.wav','B.wav'])fs.unlinkSync(path.join(dir,name))
   fs.rmdirSync(dir)
  }
  assert(await ev(()=>mixPlan.restored));assert.equal(requests,0);assert.deepEqual(errors,[])
- console.log('PASS: model menu, A/B, local import, WAV, cue undo, all themes, demo return, persisted folder A/B/A, provider change, zero provider calls.')
+ console.log('PASS: model menu, A/B, local import, WAV, cue undo, all themes, demo return, persisted folder A/B/A, provider change, slow selection, cold fallback restore, zero provider calls.')
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(async()=>{server.kill();await browser?.close()})
