@@ -1,5 +1,7 @@
 # Install CUEFORM Desktop with an assistant
 
+Review the [free-use license](LICENSE) before installing. Paid creative work is allowed. Share the official link instead of redistributing the app.
+
 Copy this into an assistant that can download and open files on your computer.
 
 ```text

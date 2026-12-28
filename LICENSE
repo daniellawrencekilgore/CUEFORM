@@ -1,0 +1,54 @@
+CUEFORM Software License v1.0
+28 December 2026
+Copyright © 2026 Daniel Kilgore. All rights reserved except as expressly granted.
+
+1. Scope
+
+Daniel Kilgore grants the permissions below for the CUEFORM source code, compiled software, documentation and visual assets he has the right to license in this release ("Software"). Each contributor retains ownership of their work. Third-party components and content remain under their own terms. This is a source-available, free-use license.
+
+2. Free use
+
+Subject to these conditions, individuals and organizations have a worldwide, nonexclusive, royalty-free license for the duration of applicable copyright to download, install, run, study, test, back up and privately modify the Software. You may build it from source and make copies for your own or your organization's internal use. Keep this license and all applicable copyright, attribution and third-party notices with those copies.
+
+You may use CUEFORM for personal projects, education, research, internal business and professional creative work, including paid services. For example, a studio may charge clients for mixing and deliver the resulting audio.
+
+3. Your work and recordings
+
+You may publish, sell and monetize work you create using CUEFORM to the extent you hold the necessary rights. Daniel Kilgore claims no ownership of your input or output and requires no royalties or credit for using the tool. This license grants no rights in someone else's recordings, compositions, samples, voices or other content. Obtain the permissions needed to process, share and distribute material. Extracting a layer does not clear rights in the recording.
+
+4. Sharing and restrictions
+
+You may link to the official project. You may view and fork the public repository as permitted by GitHub's Terms of Service and submit changes to the official project through GitHub. Those platform permissions remain intact.
+
+Except as expressly permitted here, by other applicable licenses or by law, you need prior written permission from Daniel Kilgore to do any of the following with the Software or a version derived from it.
+
+- Publish, redistribute, mirror or bundle copies, including free, unchanged or modified copies.
+- Sell, rent, sublicense, white-label or rebrand it.
+- Incorporate protected portions into another distributed product.
+- Provide third parties access to its functionality as a hosted application, API or similar service, whether free or paid.
+
+These limits apply to the Software. They do not prevent independent development using ideas or techniques, or restrict delivery of your creative work under section 3.
+
+5. Name and branding
+
+You may accurately identify CUEFORM, link to it and show its interface and branding in context in reviews, teaching, tutorials and demonstrations. Do not present an unofficial version as official or imply sponsorship or endorsement. No other right to use the name, wordmark, logo or icon as your own branding is granted. See TRADEMARKS.md for examples.
+
+6. Contributions
+
+You retain copyright in your contributions. When you intentionally submit a contribution for inclusion in the official project, you license it under these terms and additionally grant Daniel Kilgore a worldwide, perpetual, irrevocable, royalty-free, nonexclusive right to use, reproduce, modify, display, distribute, sublicense and commercialize that contribution as part of CUEFORM and its derivatives, including under different terms in future releases. Submit only material you are authorized to license this way. This grant excludes ordinary questions, bug reports and material explicitly identified as outside the submission. A separate written agreement prevails where it differs. See CONTRIBUTING.md.
+
+7. Other software and services
+
+Third-party licenses govern their respective components and take priority for them. See THIRD-PARTY-NOTICES.md and the bundled notices. CUEFORM is independent of OpenAI and Anthropic. Optional AI services require your own access and are subject to provider terms, availability, usage limits and possible charges. Use only material you may send to the provider.
+
+8. Limits and mandatory rights
+
+To the extent permitted by applicable law, the Software is supplied as is, without warranties of any kind, including merchantability, fitness for a particular purpose and noninfringement. No particular separation quality, accuracy, availability or compatibility is promised. Keep backups. To the extent allowed by law, the licensor and contributors disclaim liability for losses arising from use of or inability to use the Software, including loss of data or profits.
+
+Nothing here excludes liability that cannot lawfully be excluded or limits mandatory rights, including applicable consumer protections and rights to make backups, study or test the program, or decompile for interoperability where protected by law.
+
+9. Duration and contact
+
+If you breach these conditions, your permissions under this license end and you must stop activities requiring those permissions. This does not affect rights under law, third-party terms or the contribution grant in section 6. Future releases may carry different terms. A later license does not retroactively change the terms of a copy already released.
+
+For additional permissions, contact Daniel Kilgore through the official project at https://github.com/daniellawrencekilgore/CUEFORM/issues. Keep confidential information out of public requests.

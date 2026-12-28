@@ -32,6 +32,10 @@ if not opt.engine_only:
     bundle=folder/'_internal'
     if (bundle/'demo').exists()!=bool(opt.private_demo) or (assets/'CUEFORM.html').read_bytes()!=(bundle/'CUEFORM.html').read_bytes():
         raise SystemExit('Mismatched or stale engine. Rebuild without --reuse-engine.')
+    legal=folder/'Legal'
+    legal.mkdir(exist_ok=True)
+    for name in ('LICENSE','CONTRIBUTING.md','TRADEMARKS.md','THIRD-PARTY-NOTICES.md'):
+        shutil.copyfile(here.parent/name,legal/name)
     notices=folder/'Notices'
     notices.mkdir(exist_ok=True)
     python_license=next((x for x in (Path(sys.base_prefix)/'LICENSE.txt',Path(os.__file__).parent/'LICENSE.txt',Path(sys.base_prefix)/'LICENSE') if x.is_file()),None)
@@ -42,7 +46,12 @@ if not opt.engine_only:
     for name in ('numpy','scipy','pyinstaller'):
         d=importlib.metadata.distribution(name)
         for f in d.files or []:
-            if '.dist-info/' in f.as_posix() and f.name.lower().startswith(('license','copying')):
-                shutil.copyfile(d.locate_file(f),notices/(name+'-'+f.name))
+            # Multiple bundled libraries use the same filename. Keep their paths.
+            if not f.parts[0].endswith('.dist-info') or '..' in f.parts:
+                continue
+            if 'licenses' in f.parts or f.name.lower().startswith(('license','copying','notice','authors')):
+                target=notices/name/Path(*f.parts[1:])
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(d.locate_file(f),target)
     subprocess.run(['node','package.mjs']+(['--private-demo'] if opt.private_demo else []),check=True)
 

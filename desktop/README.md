@@ -17,5 +17,5 @@ Look in `desktop/out`. Move previous builds elsewhere before rebuilding. Keep th
 
 Run the built executable with `--cueform-smoke` to test an isolated disposable profile with provider requests blocked. On macOS run `CUEFORM.app/Contents/MacOS/CUEFORM --cueform-smoke`. The test exercises the real embedded engine, unauthorized loopback rejection, playback, themes, local WAV import, saved layer reuse and WAV export. A successful process returns zero. Test files live in a new system temporary folder. No CLI credentials are required.
 
-Distribute only the public build. Never include a private demo, source media, profile, credentials, analysis data or development directories. Runtime licenses ship with Electron and the bundled engine.
+The [license](../LICENSE) permits private builds. Only the rights holder or someone with written permission may distribute release builds. Package only the public build. Never include a private demo, source media, profile, credentials, analysis data or development directories. Runtime licenses ship with Electron and the bundled engine.
 

@@ -6,15 +6,17 @@ Explore a recording in layers, see where the sounds sit, and make your own mix. 
 
 ![Studio showing the seven demo channels and the bass mixer](docs/studio.png)
 
+**[Free-use license](LICENSE)** · Use CUEFORM for personal, educational and professional work, including paid mixes. Please share the official link. Redistributing or rebranding the software or hosting it for others requires written permission. [License details](#license-and-contributions)
+
 ## Get started
 
 **[Download CUEFORM Desktop](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)**
 
 | System | Download | Open |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.0/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
-| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.0/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
-| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.0/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.1/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
+| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.1/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.1/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
 
 Check **About This Mac** if you are unsure which Mac to choose. Use the release assets above for the desktop app. GitHub's green Code button downloads source files.
 
@@ -99,3 +101,22 @@ In a terminal in the extracted folder, run `py -3 Install.py` (or `python Instal
 
 Run `Runtime/bin/python -B -m unittest discover -s tests` on macOS or `Runtime\Scripts\python.exe -B -m unittest discover -s tests` on Windows for offline checks. The optional browser tests require Node, Chrome and playwright-core. They run with no AI calls. See [measurements and reproduction instructions](docs/PERFORMANCE.md).
 
+
+## License and contributions
+
+Copyright © 2026 Daniel Kilgore. All rights reserved except as expressly granted.
+
+CUEFORM is source-available under the [CUEFORM Software License v1.0](LICENSE). It is free to use and has restrictions on redistribution. It is not open source.
+
+| What you want to do | Permission |
+| --- | --- |
+| Make a paid mix, release your own music or teach with CUEFORM | Allowed. CUEFORM takes no royalties or ownership. You need rights to the material you use. |
+| Study the source, make private changes, use it within a studio, fork on GitHub or propose a change | Allowed under the license and applicable GitHub terms. Keep notices intact. |
+| Share a review, tutorial or link to the official download | Allowed. Make it clear who made the app. |
+| Mirror the ZIP, publish a modified build, sell or rebrand the app, or run it as a third-party service | Get prior written permission, even for free redistribution. |
+
+Read the full terms above or open **How it works → License & Legal** offline. Licensing requires no registration, acceptance tracking or data transfer. The app's local storage and optional AI connections are described under [providers and privacy](#optional-providers-and-privacy).
+
+[Branding policy](TRADEMARKS.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Request permission](https://github.com/daniellawrencekilgore/CUEFORM/issues)
+
+Contributors keep copyright and grant rights for future releases, including commercial versions. Review section 6 of the license before submitting. Third-party terms and rights protected by law remain in effect.

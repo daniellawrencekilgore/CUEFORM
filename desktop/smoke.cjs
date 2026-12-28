@@ -16,6 +16,14 @@ module.exports=async function check(page,origin,complete,home){
   await run(()=>{
     if(!science||names.length!==7||typeof require!=='undefined')throw Error('Invalid desktop environment')
     $('skip').click()
+    $('connection').click()
+    const legal=$('legal')
+    legal.querySelector('summary').click()
+    legal.querySelector(':scope > details > summary').click()
+    if(!$('libraryHelp').open||!legal.open||!legal.innerText.includes('CUEFORM Software License v1.0')||
+       !legal.innerText.includes('9. Duration and contact')||legal.querySelector('input,form,button'))
+      throw Error('License display')
+    $('libraryHelp').close()
     $('play').click()
   })
   console.log("Ready, testing playback")
