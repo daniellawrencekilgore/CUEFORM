@@ -1,23 +1,39 @@
 # CUEFORM
 
-Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM runs on Windows in a browser connected to a local Python service.
+Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM runs on macOS and Windows in a browser connected to a local Python service.
 
 ![Studio showing the seven demo channels and the bass mixer](docs/studio.png)
 
-**[Download the Windows source ZIP](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip)** · [Install with an AI assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md)
+**[Download CUEFORM for Mac and Windows](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip)** · [Install with an AI assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md)
 
-## Try it in a minute
+## Get started
 
-1. Extract the entire ZIP into a writable folder. Use Windows with 64-bit Python 3.11 or newer and a recent Chrome browser. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration.
-2. Open a terminal in the folder containing `Install.py` and run `py -3 Install.py`. If you use `python` on PATH instead, use `python Install.py`. The installer downloads NumPy and SciPy into a private `Runtime` folder. No administrator account is required.
-3. Double-click **OPEN CUEFORM.cmd**. The browser opens on the loopback interface. Keep the whole folder together.
-4. Click **Play**, choose **Drop I**, and try **Low rider**. Compare **A Original** with **B Remix**. Solo Keys & pad in Studio, open Spectrum, then click the violet bass strand in Soul and turn its level down. Use **Export** to save a stereo WAV.
+Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together.
 
-The public example, **Afterglow**, is a seven-channel sound check synthesized in your browser. The video uses a different, prepared track. Neither demo needs an AI call. The Mac-style desktop in the video is a presentation choice. This installer targets Windows.
+### macOS
+
+In Terminal, change to the extracted folder containing `Install.py` and run the following commands. You can type `cd ` and drag the folder into Terminal to insert the path.
+
+```sh
+python3 Install.py
+bash "OPEN CUEFORM.command"
+```
+
+On subsequent launches, just run the second line. Leave Terminal open while working. Press Control-C after exporting to stop the server. CUEFORM opens Chrome when installed in Applications, or falls back to your default browser. This is a local web app with a shell launcher, not a signed Mac app bundle. Review the scripts before running them.
+
+### Windows
+
+In a terminal in the extracted folder, run `py -3 Install.py` (or `python Install.py` with a compatible Python). Double-click **OPEN CUEFORM.cmd**.
+
+### Try the mixer
+
+Click **Play**, choose **Drop I**, and try **Low rider**. Compare **A Original** with **B Remix**. Solo Keys & pad in Studio, open Spectrum, then click the violet bass strand in Soul and turn its level down. Use **Export** to save a stereo WAV.
+
+**Afterglow** is the built-in practice track. Your browser synthesizes seven parts locally at 125 BPM. Try kick, snare, hats, 808 bass, keys, a high stab and texture without any AI usage. The LinkedIn walkthrough uses Gym Monster, which is not distributed in this repository. Switch between Graphite, Prism Glass and Y2K from the top bar or press L. Browsers with View Transitions use the demo's left-to-right wipe unless reduced motion is enabled.
 
 ## Use your own recording
 
-Drop a file or choose **Import**. Select **Model**, choose your provider and effort, save the choice and click **Analyze**. Selecting a file can reopen an existing result without a new call. A new job starts only when you choose Analyze or Save & analyze. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
+Drop a file or choose **Import**. Select **Model**, choose your provider and effort, save the choice and click **Analyze**. When the file content matches a saved analysis, **Show layers** replaces Analyze. It opens the saved audio locally with no provider call, even if you changed the model. The current model and effort are preferred, then the latest available result. Changed files need a new analysis. To intentionally process a saved recording again, reopen its layers, choose **Analyze again** and confirm. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
 
 - **Studio** offers solos, mutes, EQ, pan, echo, section loops, presets, A/B, and export. The demo also supports reordering and a bass MIDI sketch. Imported recordings can have a Score & FX lane when you add a sound.
 - **Spectrum** shows frequency history for the selected layer.
@@ -46,7 +62,7 @@ Model results are stored in **Saved analyses** beside the app. Browser storage c
 - **CLI unavailable** — Check login and model access, or try Local only. Older CLIs may lack native audio input or model confirmation.
 - **Slow analysis** — Start with a short passage and Medium. Review may make a second request. Cancellation cannot reverse already submitted usage.
 - **Blank Soul view** — Enable hardware acceleration, reopen Chrome and check WebGL 2. Studio and Spectrum remain usable.
-- **No Python launcher** — Install [64-bit Python](https://www.python.org/downloads/windows/) or run the installer with an existing compatible `python`. For an offline demo only, open `Engine/CUEFORM.html` directly.
+- **No Python launcher** — Install [64-bit Python](https://www.python.org/downloads/) or run the installer with an existing compatible `python`. For an offline demo only, open `Engine/CUEFORM.html` directly.
 - **Moving computers** — Extract a clean copy and rerun the installer. Keep saved analyses separate and never upload your Runtime folder.
 
 ## Project map
@@ -60,5 +76,5 @@ Model results are stored in **Saved analyses** beside the app. Browser storage c
 | `tests/` | Automated tests and offline benchmark |
 | `benchmarks/`, `docs/` | Profiling tools, results and flame graphs |
 
-Run `Runtime\Scripts\python.exe -B -m unittest discover -s tests` for offline checks. The optional browser tests require Node, Chrome and playwright-core. They run with no AI calls. See [measurements and reproduction instructions](docs/PERFORMANCE.md).
+Run `Runtime/bin/python -B -m unittest discover -s tests` on macOS or `Runtime\Scripts\python.exe -B -m unittest discover -s tests` on Windows for offline checks. The optional browser tests require Node, Chrome and playwright-core. They run with no AI calls. See [measurements and reproduction instructions](docs/PERFORMANCE.md).
 

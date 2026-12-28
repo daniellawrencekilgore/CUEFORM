@@ -1,15 +1,17 @@
-const fs=require('fs'),path=require('path'),assert=require('assert'),{pathToFileURL}=require('url')
+const fs=require('fs'),path=require('path'),assert=require('assert'),{spawn}=require('node:child_process')
 const {chromium}=require(process.env.CUEFORM_PLAYWRIGHT||'playwright-core')
-let browser
+let browser,server
 ;(async()=>{
-let file=process.argv[2]||path.resolve(__dirname,'../Engine/CUEFORM')
+const root=process.argv[2]||path.resolve(__dirname,'..')
+server=spawn('python',['-B',path.join(__dirname,'host.py'),root],{windowsHide:true,stdio:['ignore','pipe','inherit']})
+const url=await new Promise((ok,no)=>{server.stdout.once('data',d=>ok(String(d).trim()));server.once('exit',()=>no(Error('server stopped')))})
 browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--mute-audio','--disable-background-timer-throttling','--autoplay-policy=no-user-gesture-required']})
 const p=await browser.newPage({viewport:{width:1440,height:810},deviceScaleFactor:1})
 let out={},errors=[]
 p.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)})
 
 const ev=f=>p.evaluate(f)
-await p.goto(pathToFileURL(path.resolve(file+'.html')).href)
+await p.goto(url)
 await p.waitForFunction(()=>ready&&step===0,null,{timeout:100000})
 await p.click('#skip')
 await p.waitForTimeout(380)
@@ -39,11 +41,14 @@ await p.waitForFunction(()=>opening===1,null,{timeout:20000})
 await p.click('#unfold')
 await p.waitForFunction(()=>opening===0,null,{timeout:20000})
 await p.keyboard.press('1');await p.waitForFunction(()=>mode===0)
-for(const index of [1,2,0])await p.selectOption('#look',{index})
+for(const index of [1,2,0]){
+ await p.selectOption('#look',{index})
+ await ev(async()=>{await lookTransition?.finished})
+}
 await p.setViewportSize({width:1080,height:768});await p.waitForTimeout(450)
 console.log(await ev(()=>({needle:$('needle').getBoundingClientRect().x,expected:document.querySelector('.lane').getBoundingClientRect().x+pos/duration*document.querySelector('.lane').clientWidth,selected:sel})))
 await p.keyboard.press('Space');await p.waitForFunction(()=>playing)
 await p.keyboard.press('Space');await p.waitForFunction(()=>!playing)
 assert.equal(errors.length,0);console.log('Real input and playback OK.')
-})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close()})
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{server?.kill();await browser?.close()})
 

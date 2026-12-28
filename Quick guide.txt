@@ -1,10 +1,12 @@
-CUEFORM   /   Windows   /   Listen v4.2
+CUEFORM   /   macOS and Windows   /   Listen v4.2
 Deconstruct. Visualize. Reinvent.
 
 GET STARTED
-Extract the entire ZIP. Double-click OPEN CUEFORM.cmd. Use Chrome for folder access. Look for Listen · v4.2 next to How it works. Export unsaved edits before closing older tabs. This version starts a local service on the first available port from 18851 through 18860. After ten minutes without a connected tab or active job, it shuts down.
+Extract the entire ZIP. Set up Python first using the instructions below. Use Chrome for folder access. Look for Listen · v4.2 next to How it works. Export unsaved edits before closing older tabs. This version starts a local service on the first available port from 18851 through 18860. After ten minutes without a connected tab or active job, it shuts down.
 
-Use 64-bit Python 3.11 or newer. From this folder, run py -3 Install.py to set up a private Runtime folder with NumPy and SciPy.
+Use 64-bit Python 3.11 or newer. In the extracted folder, set up a private Runtime folder with NumPy and SciPy.
+Windows users run py -3 Install.py and double-click OPEN CUEFORM.cmd.
+Mac users run python3 Install.py in Terminal, then bash "OPEN CUEFORM.command". Keep Terminal open while working.
 
 Use the official Codex or Claude Code CLI with your own signed-in account. CUEFORM has no API key field. Usage limits and charges may apply. This build was tested with Codex 0.179.0 on Windows. Local only works without either CLI. Opening the HTML file directly offers reduced offline processing.
 
@@ -28,7 +30,7 @@ STATUS AND TIMING
 Elapsed time covers this analysis. The separate countdown shows the current call deadline, not a completion estimate. Codex has up to six minutes for Low or Medium, ten for High and fifteen for XHigh or Max. Review can start a second call with a new deadline. Long gaps between events can occur while waiting. The app shows the last update and warns if the local service becomes unreachable. Cancel stops the local job. If a call fails, cancel the reduced-processing prompt to keep your mix and retry manually. A submission may count toward usage.
 
 SAVED RESULTS
-Reselect the recording to reopen its saved layers automatically. A content check prevents reuse if the file changed. CUEFORM prefers the current settings and otherwise restores the most recent saved result. How it works identifies the actual run. Changing model or effort never starts a job. Direct imports are also available under Recent after switching to Demo in this tab. Analyze again starts fresh after confirmation. A failed provider call does not overwrite your saved provider result. Switching recordings does not retain mixer edits or added sounds. Export your work first.
+Reselect the recording and click Show layers to open the saved result locally without spending provider tokens. A content check prevents reuse if the file changed. CUEFORM prefers the current settings and otherwise restores the most recent saved result. How it works identifies the actual run. Changing model or effort never starts a job. Direct imports are also available under Recent after switching to Demo in this tab. Analyze again starts fresh after confirmation. A failed provider call does not overwrite your saved provider result. Switching recordings does not retain mixer edits or added sounds. Export your work first.
 
 The Windows service saves completed model layers in Saved analyses beside the app. Keep this folder private. It is excluded from the release ZIP. Three minutes with six stereo layers requires about 381 MB of storage. The last result also stays in memory during Demo. Local filters, previous results and disk write failures use browser storage when available. Browser data deletion, private browsing, a different port, low storage or another browser can make results unavailable. Older versions use separate storage. Use How it works > Choosing a file and reusing results to clear saved audio or forget the folder.
 

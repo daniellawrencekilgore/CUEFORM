@@ -272,6 +272,8 @@ dialog :focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 
 #pending{padding:6px 0 10px;font-size:13px;color:var(--fg);overflow-wrap:anywhere}
 #pending button{margin-left:10px;font-size:12px;padding:4px 9px}
+body:not([data-skin=retro]) #shelf #again:disabled{color:var(--fg);opacity:.63}
+body[data-skin=retro]:not(.space) #pending{color:#12223b}
 #shelf #again:not(:disabled){background:var(--hi);color:#151529;font-weight:650}
 #currentMode{max-width:none;line-height:1.45}
 #currentMode:focus-visible{outline:2px solid var(--hi)}
@@ -332,6 +334,7 @@ button:focus-visible,select:focus-visible,input[type=range]:focus-visible{outlin
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* The tour exposes the next palette from left to right in about 22 frames at 50 fps. */
 @keyframes revealLook{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+html.changing-look :is(button,select,.row,.lane){transition:none!important}
 ::view-transition-group(root){animation:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:revealLook 440ms cubic-bezier(.333,0,.667,1) both}
@@ -963,13 +966,17 @@ function switchLook(n){
  $('look').blur()
  lookTransition?.skipTransition()
  if(n===skin||!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){
-  lookTransition=null;look(n);return
+  document.documentElement.classList.remove('changing-look');lookTransition=null;look(n);return
  }
  // Keep the old selection in the outgoing screenshot, including the header.
  $('look').selectedIndex=skin
- const transition=lookTransition=document.startViewTransition(()=>look(n))
+ const transition=lookTransition=document.startViewTransition(()=>{
+  // The revealed area must show the finished controls, not mid-fade labels.
+  document.documentElement.classList.add('changing-look')
+  look(n)
+ })
  transition.ready.catch(()=>{}) // A second selection or a hidden tab can skip the animation.
- transition.finished.then(()=>{if(lookTransition===transition)lookTransition=null})
+ transition.finished.then(()=>{if(lookTransition===transition){lookTransition=null;document.documentElement.classList.remove('changing-look')}})
 }
 $('look').onchange=e=>switchLook(e.target.selectedIndex)
 $('edit').onchange=e=>{setEdit(+e.target.value===1);e.target.blur()}
