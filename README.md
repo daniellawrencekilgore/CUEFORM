@@ -1,3 +1,5 @@
+<img src="Engine/CUEFORM.png" width="86" alt="CUEFORM app icon">
+
 # CUEFORM
 
 Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM runs on macOS and Windows in a browser connected to a local Python service.
@@ -8,7 +10,7 @@ Explore a recording in layers, see where the sounds sit, and make your own mix. 
 
 ## Get started
 
-Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together.
+Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together. Installation creates the app icon in that folder. Nothing is pinned automatically. The studio opens in a browser tab with the same icon.
 
 ### macOS
 
@@ -16,14 +18,14 @@ In Terminal, change to the extracted folder containing `Install.py` and run the 
 
 ```sh
 python3 Install.py
-bash "OPEN CUEFORM.command"
+open CUEFORM.app
 ```
 
-On subsequent launches, just run the second line. Leave Terminal open while working. Press Control-C after exporting to stop the server. CUEFORM opens Chrome when installed in Applications, or falls back to your default browser. This is a local web app with a shell launcher, not a signed Mac app bundle. Review the scripts before running them.
+The installer creates **CUEFORM.app** in this folder. Double-click its purple icon in Finder, or drag the icon to the Dock to pin it. Keep the app in its folder. If the launcher is unavailable, run `bash "OPEN CUEFORM.command"` in the same folder and leave Terminal open while working. CUEFORM opens Chrome when installed in Applications, or falls back to your default browser. The launcher is built locally and is not a signed or notarized distribution. Review the scripts before running them.
 
 ### Windows
 
-In a terminal in the extracted folder, run `py -3 Install.py` (or `python Install.py` with a compatible Python). Double-click **OPEN CUEFORM.cmd**.
+In a terminal in the extracted folder, run `py -3 Install.py` (or `python Install.py` with a compatible Python). Double-click the purple **CUEFORM** shortcut created in the extracted folder. You can copy that shortcut to your desktop. If you move the folder, run the installer again. **OPEN CUEFORM.cmd** is the fallback.
 
 ### Try the mixer
 

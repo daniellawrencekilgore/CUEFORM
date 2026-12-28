@@ -24,6 +24,7 @@ class ServerTests(unittest.TestCase):
         q.ROOT = Path(cls.tmp.name).resolve()
         q.cache = q.ROOT / 'cache'
         (q.ROOT / 'CUEFORM.html').write_bytes(b'<body data-skin="0">')
+        (q.ROOT / 'CUEFORM.png').write_bytes((ROOT / 'Engine/CUEFORM.png').read_bytes())
         (q.ROOT / 'demo').mkdir()
         (q.ROOT / 'demo/part0.flac').write_bytes(b'fLaC' + bytes(200000))
         cls.server = q.StudioServer(('127.0.0.1', 0), q.Handler)
@@ -56,6 +57,13 @@ class ServerTests(unittest.TestCase):
             return r.status, r.read(), dict(r.getheaders())
         finally:
             c.close()
+
+    def test_browser_icon(self):
+        for route in ('CUEFORM.png','/favicon.ico'):
+            status, data, info = self.request(route)
+            self.assertEqual(status, 200)
+            self.assertEqual(info['Content-Type'], 'image/png')
+            self.assertTrue(data.startswith(b'\x89PNG'))
 
     def test_ready_page_and_assets(self):
         status, _, info = self.request('/cueform-ready')

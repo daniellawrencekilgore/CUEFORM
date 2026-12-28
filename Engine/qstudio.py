@@ -266,6 +266,10 @@ class Handler(BaseHTTPRequestHandler):
         self.headers_for(mime,len(b));self.wfile.write(b)
     def do_GET(self):
         if self.headers.get('Host')!=self.server.addr:return self.send_error(403)
+        if self.path in ('/favicon.ico','/'+key+'/CUEFORM.png'):
+            icon=ROOT/'CUEFORM.png'
+            if not icon.is_file() or icon.is_symlink():return self.send_error(404)
+            return self.send(icon.read_bytes(),'image/png')
         if self.path=='/cueform-ready':
             self.send_response(204)
             self.send_header('X-Cueform','cueform-listen-v4.2')
