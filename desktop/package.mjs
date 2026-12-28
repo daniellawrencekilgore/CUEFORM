@@ -29,7 +29,7 @@ const [folder]=await packager({
   platform:process.platform,arch:process.arch,overwrite:true,prune:false,asar:true,
   download:process.env.ELECTRON_CACHE?{cacheRoot:process.env.ELECTRON_CACHE}:{},
   appBundleId:'com.daniellawrencekilgore.cueform',appVersion:meta.version,
-  icon:path.join(assets,'CUEFORM.'+(mac?'icns':'ico')),extraResource:[work],
+  icon:path.join(assets,'CUEFORM.'+(mac?'icns':'ico')),extraResource:mac?[]:[work],
   extendInfo:{NSMicrophoneUsageDescription:'Record audio for your mix when you choose Record microphone.'},
   osxSign:false
 })
@@ -40,6 +40,16 @@ fs.mkdirSync(dest,{recursive:true})
 if(mac){
   const app=path.join(dest,'CUEFORM.app')
   fs.renameSync(path.join(folder,'CUEFORM.app'),app)
+  // Preserve the framework's relative symlinks when relocating the frozen engine.
+  execFileSync('/usr/bin/ditto',[work,path.join(app,'Contents/Resources/studio-engine')])
+  execFileSync('python3',['-c',[
+    'from pathlib import Path',
+    'import sys',
+    'root=Path(sys.argv[1]).resolve()',
+    'for link in root.rglob("*"):',
+    '    if link.is_symlink() and (link.readlink().is_absolute() or not link.resolve(strict=True).is_relative_to(root)):',
+    '        raise ValueError(f"Outside app: {link} -> {link.readlink()}")'
+  ].join('\n'),app],{stdio:'inherit'})
   for(const name of ['LICENSE','LICENSES.chromium.html']){
     if(fs.existsSync(path.join(folder,name)))fs.copyFileSync(path.join(folder,name),path.join(app,'Contents/Resources',name))
   }
