@@ -1,0 +1,38 @@
+name: macOS smoke test
+on:
+  push:
+    paths:
+      - 'Engine/**'
+      - 'tests/**'
+      - 'Install.py'
+      - 'requirements.txt'
+      - 'OPEN CUEFORM.command'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and test the private runtime
+        run: |
+          python3 Install.py
+          Runtime/bin/python -B -m unittest discover -s tests
+      - name: Start the Mac launcher and verify the local service
+        run: |
+          bash 'OPEN CUEFORM.command' &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS -L http://127.0.0.1:18851/ -o "$RUNNER_TEMP/studio.html"
+          grep -q 'data-science="yes"' "$RUNNER_TEMP/studio.html"
+      - name: Test Chrome playback controls and saved layers offline
+        run: |
+          source Runtime/bin/activate
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.55.0
+          node tests/browser.cjs

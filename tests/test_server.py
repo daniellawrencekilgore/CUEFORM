@@ -84,6 +84,17 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.request('engineer', body, {'X-Effort': 'max'})[0], 400)
         self.assertEqual(self.request('engineer', np.full(9000, np.nan, '<f4').tobytes())[0], 400)
 
+    def test_fallback_is_cached_as_actual_provider(self):
+        data = np.zeros((2, 4410), dtype='<f4')
+        meta = dict(names=['Test'], model='astra', effort='medium', fallback=True)
+        with patch.object(q, 'process', return_value=(meta, iter(data))):
+            self.assertEqual(self.request('engineer', data.tobytes())[0], 200)
+        info = json.loads(self.request('saved', b'')[1])
+        self.assertTrue(info['cacheKey'].endswith('/astra/medium/false'))
+        self.assertEqual(self.request('restore', b'')[1], b'null')
+        actual = {'X-Model': 'astra', 'X-Effort': 'medium'}
+        self.assertNotEqual(self.request('restore', b'', actual)[1], b'null')
+
     def test_roundtrip_exact_cache_and_cancel(self):
         data = np.linspace(-.8, .8, 2 * 280000, dtype='<f4').reshape(2, -1)
         def local(x, req, event):

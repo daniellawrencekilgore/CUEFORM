@@ -36,7 +36,7 @@ def load_science():
     return dsp is not None
 
 # Library and test callers expect the engine modules to be available on import.
-# The Windows launcher can initialize them in parallel with the browser.
+# The launcher can initialize them in parallel with the browser.
 if __name__!='__main__':load_science()
 
 @lru_cache(maxsize=1)
@@ -359,7 +359,12 @@ class Handler(BaseHTTPRequestHandler):
             began=time.monotonic()
             meta,channels=process(x,req,event)
             name=cache_key(self.headers)
-            if name and not meta.get('fallback'):
+            if name and meta.get('fallback'):
+                # Cache under the provider that actually produced the layers.
+                name=cache_key({'X-Source-Hash':self.headers.get('X-Source-Hash'),
+                                'X-Model':meta['model'],'X-Effort':meta['effort'],
+                                'X-Review':self.headers.get('X-Review')})
+            if name:
                 import itertools
                 status=('Saving layers on this computer…',None,time.monotonic(),False)
                 meta.update(cacheKey='listen4/'+name[:-4].replace('-','/').rsplit('/',1)[0]+'/'+str(req['refine']).lower(),stamp=int(time.time()*1000),length=len(x),elapsed=round(time.monotonic()-began,2),stored=True)
@@ -391,6 +396,12 @@ def notify(message):
         ctypes.windll.user32.MessageBoxW(None,message,'CUEFORM',16)
     else:print(message)
 def open_ui(url):
+    if sys.platform == 'darwin':
+        print('Local studio is running. Leave Terminal open.',flush=True)
+        for folder in (Path('/Applications'),Path.home()/'Applications'):
+            chrome=folder/'Google Chrome.app'
+            if chrome.is_dir():
+                if subprocess.run(['/usr/bin/open','-a',str(chrome),url]).returncode==0:return
     if not webbrowser.open(url):notify('Open this address in Chrome: '+url)
 class StudioServer(ThreadingHTTPServer):
     allow_reuse_address=False

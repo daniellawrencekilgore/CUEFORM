@@ -22,6 +22,17 @@ let browser
  await click('modelBtn');await click('modelDisplay')
  assert.match(await p.locator('#pickModel').innerText(),/Sonnet 5\.6/)
  await p.locator('#pickModel input[value=local]').click();await click('saveModel')
+ for(const [index,theme] of ['glass','retro','graphite'].entries()){
+  await p.selectOption('#look',{index:[1,2,0][index]})
+  await ev(async()=>{await lookTransition?.finished})
+  assert.equal(await ev(()=>document.body.dataset.skin),theme)
+ }
+ await p.emulateMedia({reducedMotion:'reduce'})
+ await p.selectOption('#look',{index:1})
+ assert(await ev(()=>!lookTransition&&skin===1))
+ await p.keyboard.press('l')
+ assert(await ev(()=>!lookTransition&&skin===2))
+ await p.selectOption('#look',{index:0})
  const wav=Buffer.from(await ev(()=>{let b=ctx.createBuffer(2,44100*2,44100);for(let c=0;c<2;c++) {let d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=.2*Math.sin(i/61)+.13*Math.sin(i/(6+c))}return Array.from(new Uint8Array(wav(b)))}))
  const f={name:'calibration.wav',mimeType:'audio/wav',buffer:wav}
  await click('source');await p.setInputFiles('#file',f);await wait(()=>pending&&!pending.reading)
@@ -34,10 +45,35 @@ let browser
  await p.setInputFiles('#cueFile',f);await wait(()=>cues.length===1)
  assert.equal(await ev(()=>names.at(-1)),'Score & FX');await click('undoCue');await wait(()=>!cues.length)
  await p.selectOption('#songs','short');await wait(()=>!custom)
- await p.selectOption('#songs','recent');await wait(()=>custom&&!busy)
+ const restore=async()=>{
+  await wait(()=>pending&&!pending.reading)
+  assert.equal(await p.locator('#again').innerText(),'Show layers')
+  await click('again');await wait(()=>custom&&!busy&&!pending)
+  assert(await ev(()=>mixPlan.restored))
+ }
+ await p.selectOption('#songs','recent');await restore()
  assert(await ev(()=>mixPlan.restored))
  await p.reload();await wait(()=>ready);await ev(()=>{if(step>=0)tour(-1)})
- await click('source');await p.setInputFiles('#file',f);await wait(()=>custom&&!busy)
+ await click('source');await p.setInputFiles('#file',{...f,name:'renamed.wav'});await restore()
+ // Real browser folder selection. B displaces A from the in-memory slot.
+ const fs=require('node:fs'),dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'cueform-'))
+ try{
+  const second=Buffer.from(wav);second[100]^=31
+  fs.writeFileSync(path.join(dir,'A.wav'),wav)
+  fs.writeFileSync(path.join(dir,'B.wav'),second)
+  await p.setInputFiles('#dirPick',dir);await wait(()=>filesInFolder.length===2)
+  await p.selectOption('#songs','f1');await wait(()=>pending&&!pending.reading)
+  assert.equal(await p.locator('#again').innerText(),'Analyze')
+  await click('again');await wait(()=>sourceName==='B.wav'&&!busy)
+  await ev(()=>{prefs.model='opus';prefs.opus='high'})
+  await p.selectOption('#songs','f0');await restore()
+  assert.equal(await ev(()=>sourceName),'A.wav')
+  await p.selectOption('#songs','f1');await restore()
+  assert.equal(await ev(()=>sourceName),'B.wav')
+ }finally{
+  for(const name of ['A.wav','B.wav'])fs.unlinkSync(path.join(dir,name))
+  fs.rmdirSync(dir)
+ }
  assert(await ev(()=>mixPlan.restored));assert.equal(requests,0);assert.deepEqual(errors,[])
- console.log('PASS: model menu, A/B, local import, WAV, cue undo, demo return, persisted cache, zero provider calls.')
+ console.log('PASS: model menu, A/B, local import, WAV, cue undo, all themes, demo return, persisted folder A/B/A, provider change, zero provider calls.')
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(async()=>{server.kill();await browser?.close()})

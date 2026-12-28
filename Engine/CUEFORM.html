@@ -330,6 +330,12 @@ button:focus-visible,select:focus-visible,input[type=range]:focus-visible{outlin
  @keyframes cueFade{from{opacity:.5}to{opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* The tour exposes the next palette from left to right in about 22 frames at 50 fps. */
+@keyframes revealLook{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:revealLook 440ms cubic-bezier(.333,0,.667,1) both}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
 </style>
 <body data-skin="graphite"><div id="splash"><b>CUEFORM</b><p id="load">Decoding the recording</p><progress id="progress" max="8" value="0"></progress></div>
 <header><div class="flex"><div id="brand"></div><svg id="word" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 76" role="img" aria-label="CUEFORM">
@@ -391,7 +397,7 @@ button:focus-visible,select:focus-visible,input[type=range]:focus-visible{outlin
 </div>
 <p class="run"><b>Next analysis</b><span id="nextChoice"></span></p>
 <details><summary>Choosing a file and reusing results</summary>
-<p>Connect a folder and select a recording, or import a single file. Saved recordings reopen on selection without a provider call. The app prefers a matching setup, then the most recent available result. New audio waits for Analyze.</p>
+<p>Connect a folder and select a recording, or import a single file. Choose Show layers to open saved results locally without a provider call. The app prefers a matching setup, then the most recent available result. New audio waits for Analyze.</p>
 <p>Analyze again runs fresh and replaces the mix after confirmation. Export edits and added sounds first. Score &amp; FX appears when you add a sound.</p>
 <p>Model results use Saved analyses beside the app. Local filters and older results use browser storage. Clearing them leaves original files and the current mix intact.</p>
 <button id="clearSaved">Clear saved audio</button><button id="disconnect">Forget folder</button></details>
@@ -495,6 +501,7 @@ $('modelBtn').onclick=()=>{
  $('lastReport').textContent='Current · '+(custom?sourceName+' · '+report:'Afterglow · prepared demo')
  $('saveAgain').hidden=!custom&&!pending
  $('saveAgain').disabled=!!pending?.reading
+ $('saveAgain').textContent=pending?.saved?'Save & show layers':'Save & analyze…'
  $('review').checked=!!prefs.review;$('modelBox').showModal();$('modelBox').scrollTop=0
 
 }
@@ -616,7 +623,7 @@ function helpMe(){
  $('formulaBox').hidden=!ai||!m.formula
  $('formula').textContent=ai?m.formula||'':''
  $('retry').hidden=!custom&&!pending
- $('retry').textContent=pending?'Analyze':'Analyze again…'
+ $('retry').textContent=pending?$('again').textContent:'Analyze again…'
  $('libraryHelp').showModal();$('libraryHelp').scrollTop=0
 }
 
@@ -664,16 +671,20 @@ async function fingerprintFile(file){
 }
 function showPending(){
  $('again').hidden=false
- $('again').textContent=pending||!custom?'Analyze':'Analyze again'
+ const saved=pending?.saved
+ const label=saved?'Saved locally · no AI call':nextChoice()
+ $('again').textContent=saved?'Show layers':pending||!custom?'Analyze':'Analyze again'
  $('again').disabled=busy||!!pending?.reading||(!pending&&!custom)
  $('saveAgain').disabled=!!pending?.reading
- $('again').title=(pending?.file.name||sourceName)+' · '+nextChoice()
+ $('saveAgain').textContent=pending?.saved?'Save & show layers':'Save & analyze…'
+ $('again').title=(pending?.file.name||sourceName)+' · '+label
  $('pending').hidden=!pending
- $('pendingText').textContent=pending?(pending.reading?'Checking saved layers…':'Selected')+' · '+pending.file.name+' · '+nextChoice()+' · Click Analyze to start':''
+ $('pendingText').textContent=!pending?'':pending.reading?'Checking saved layers… '+pending.file.name:
+  pending.file.name+' · '+label+(saved?' · Show layers':' · Click Analyze to start')
 }
 $('clearSaved').onclick=async()=>{
  if(!confirm('Clear saved analysis files in this CUEFORM installation and this browser? The current mix stays open.'))return
- try{if(localEngine&&!(await diskRequest('forget')).ok)throw Error();await cacheOp('clear');recentResult=null;updateLibrary();$('clearSaved').textContent='Saved audio cleared'}catch{alert('Storage unavailable')}
+ try{if(localEngine&&!(await diskRequest('forget')).ok)throw Error();await cacheOp('clear');recentResult=null;if(pending)resetPending();updateLibrary();$('clearSaved').textContent='Saved audio cleared'}catch{alert('Storage unavailable')}
 }
 function resetPending(){selection++;pending=null;showPending();updateLibrary()}
 $('unselect').onclick=resetPending
@@ -687,8 +698,8 @@ async function selectSource(file,path=''){
  // This path is read-only. Only the Analyze controls may start a new job.
  let result=null,keys=[]
  try{
-  try{keys=await savedKeys()}catch{}
-  if(ticket!==selection||(!localEngine&&!keys.length&&!recentResult))return
+  try{keys=await savedKeys()}catch{item.checkFailed=true}
+  if(ticket!==selection)return
   item.digest=await fingerprintFile(file)
   if(ticket!==selection)return
   const prefix='listen4/'+item.digest+'/'
@@ -696,50 +707,43 @@ async function selectSource(file,path=''){
   const options=keys.filter(k=>k.startsWith(prefix))
   const hot=recentResult?.digest===item.digest?recentResult:null
   let disk=null
-  if(localEngine&&(!hot||hot.plan.cacheKey!==selected)){
-   try{const r=await diskRequest('saved',item.digest);if(r.ok)disk=await r.json()}catch{}
+  if(localEngine&&hot?.plan.cacheKey!==selected){
+   try{const r=await diskRequest('saved',item.digest);if(r.ok)disk=await r.json();else item.checkFailed=true}catch{item.checkFailed=true}
    if(ticket!==selection)return
   }
-  if(hot&&(hot.plan.cacheKey===selected||(!options.includes(selected)&&disk?.cacheKey!==selected)))result=hot
-  else if(disk&&(disk.cacheKey===selected||!options.includes(selected)))result={disk,plan:{cacheKey:disk.cacheKey}}
-  else{
-   const preferred=options.includes(selected)?selected:null
-   let latest=-1
-   for(const k of preferred?[preferred]:options){
-    const row=await cacheOp('get',k)
-    if(ticket!==selection)return
-    if(!row?.length||row.labels?.length!==row.audio?.length||!row.plan)continue
-    const savedAt=row.plan.savedAt||0
-    if(savedAt>latest){result=row;latest=savedAt}
-   }
+  const exact=options.includes(selected)||disk?.cacheKey===selected||hot?.plan.cacheKey===selected
+  let latest=-1
+  function consider(row,stamp){
+   if(!row||!row.plan||exact&&row.plan.cacheKey!==selected)return
+   if(!result||stamp>latest){result=row;latest=stamp}
   }
- }catch{result=null}
- finally{if(ticket===selection){item.reading=false;showPending()}}
- if(ticket!==selection||!result)return
- if(custom&&activeDigest===item.digest&&mixPlan.cacheKey===result.plan.cacheKey){resetPending();return}
- if(!protectMix()){resetPending();return}
- await begin(item,result)
+  consider(hot,hot?.plan.savedAt||0)
+  if(disk)consider({disk,plan:{cacheKey:disk.cacheKey}},disk.stamp)
+  if(!exact||!result)for(const k of exact?[selected]:options){
+   if(k===hot?.plan.cacheKey)continue
+   const row=await cacheOp('get',k)
+   if(ticket!==selection)return
+   if(!row?.length||row.labels?.length!==row.audio?.length||row.plan?.cacheKey!==k)continue
+   consider(row,row.plan.savedAt||0)
+  }
+ }catch{item.checkFailed=true}
+ finally{
+  if(ticket===selection){
+   item.saved=result;item.reading=false;showPending()
+  }
+ }
 }
 async function openSelection(){
  const item=pending
- if(!item||busy||item.reading||!protectMix())return
- const ticket=++selection
- item.reading=true;showPending()
- $('modelBtn').disabled=true
- let saved=null
- try{
-  item.digest=item.digest||await fingerprintFile(item.file)
-  if(ticket!==selection)return
-  saved=await cacheOp('get',keyFor(item.digest))
- }catch{}finally{
-  item.reading=false
-  if(!pending?.reading)$('modelBtn').disabled=busy
-  showPending()
+ if(!item||busy||item.reading)return
+ if(item.saved&&custom&&activeDigest===item.digest&&mixPlan.cacheKey===item.saved.plan.cacheKey){
+  resetPending();return
  }
- if(ticket!==selection||pending!==item)return
- if(saved&&(!saved.length||!saved.labels?.length||!saved.labels.every(n=>/^[A-Za-z0-9 -]{1,24}$/.test(n))))saved=null
- if(saved&&custom&&activeDigest===item.digest&&mixPlan.cacheKey===keyFor(item.digest)){resetPending();return}
- await begin(item,saved)
+ if(!item.saved&&item.checkFailed&&prefs.model!=='local'&&!confirm('Saved layers could not be checked. Start a new analysis that may use your account allowance?'))return
+ if(!protectMix())return
+ // Restore the exact result offered by Show layers, even if the user changed
+ // providers since selecting it. A failed restore must never call engineer().
+ await begin(item,item.saved)
 }
 async function begin(item,saved=null){
  if(!item||busy||item.reading)return
@@ -826,7 +830,7 @@ function followAnalysis(id,session){
 async function engineer(master,video,session,digest){
  if(!science)throw Error('Missing NumPy or SciPy · see Quick guide')
  const identity=await fetch('/cueform-ready',{cache:'no-store'})
- if(identity.headers.get('X-Cueform')!=='cueform-listen-v4.2')throw Error('Older service. Reopen OPEN CUEFORM.cmd for Listen v4.2')
+ if(identity.headers.get('X-Cueform')!=='cueform-listen-v4.2')throw Error('Older service. Restart CUEFORM from its launcher for Listen v4.2')
  if(session!==job)throw Error('Canceled')
  const id=activeJob=crypto.randomUUID(),headers={'Content-Type':'application/octet-stream','X-Job':id,'X-Source-Hash':digest,'X-Model':prefs.model,'X-Attach-Audio':audioRoute()&&consentThisTab?'yes':'no','X-Effort':prefs[prefs.model],'X-Fallback':prefs.fallback?'yes':'no','X-Review':prefs.review?'yes':'no','X-Video':video?'yes':'no'}
  aborter=new AbortController()
@@ -954,7 +958,20 @@ function look(n){
  if(mode)size();else drawWaves()
  $('look').blur()
 }
-$('look').onchange=e=>look(e.target.selectedIndex)
+let lookTransition
+function switchLook(n){
+ $('look').blur()
+ lookTransition?.skipTransition()
+ if(n===skin||!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  lookTransition=null;look(n);return
+ }
+ // Keep the old selection in the outgoing screenshot, including the header.
+ $('look').selectedIndex=skin
+ const transition=lookTransition=document.startViewTransition(()=>look(n))
+ transition.ready.catch(()=>{}) // A second selection or a hidden tab can skip the animation.
+ transition.finished.then(()=>{if(lookTransition===transition)lookTransition=null})
+}
+$('look').onchange=e=>switchLook(e.target.selectedIndex)
 $('edit').onchange=e=>{setEdit(+e.target.value===1);e.target.blur()}
 
 function halt(){pos=now();playing=false;for(let g of graph){g.src.stop();g.bus.disconnect()}graph=[];showState();$('play').textContent='▶'}
@@ -1056,7 +1073,7 @@ $('loop').onclick=()=>reset(()=>$('loop').classList.toggle('on',looping=!looping
 $('a').onclick=()=>ab(true);$('b').onclick=()=>ab(false);$('undo').onclick=()=>swapOrder(initial.slice())
 $('theme').onclick=()=>{document.body.classList.toggle('light');drawWaves()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&!e.target.closest('dialog'))e.target.blur()});document.onkeydown=e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target.isContentEditable||e.target.matches?.('textarea,input:not([type=range])')||document.querySelector('dialog[open]')||panel.open||$('working').open||$('libraryHelp').open||!ready||$('modal').open||e.target.tagName==='SELECT')return;if(e.code==='KeyL'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)look((skin+1)%3);if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('play').click()}if('123'.includes(e.key))all('nav button')[+e.key-1]?.click()}
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&!e.target.closest('dialog'))e.target.blur()});document.onkeydown=e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target.isContentEditable||e.target.matches?.('textarea,input:not([type=range])')||document.querySelector('dialog[open]')||panel.open||$('working').open||$('libraryHelp').open||!ready||$('modal').open||e.target.tagName==='SELECT')return;if(e.code==='KeyL'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)switchLook((skin+1)%3);if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('play').click()}if('123'.includes(e.key))all('nav button')[+e.key-1]?.click()}
 $('preset').onchange=e=>{let j=e.target.selectedIndex;stopped.fill(false);ab(false);if(custom)return applyMix(j)
  names.forEach((_,i)=>{let t=tracks[i]=flat();t.vol=[[100,100,100,100,100,100,100],[106,78,56,113,63,75,45],[55,65,75,62,107,99,110],[100,103,92,24,0,0,10],[70,55,33,86,110,66,100]][j][i]
  if(j===1&&i===3)t.low=2;if(j===2||j===4){t.pan=[0,6,-29,0,-18,36,23][i];if(i>=4)t.echo=j===2?39:25;if(j===4)t.high=-6}})
@@ -1604,7 +1621,7 @@ function startShelf(){
 function openSource(){describe();if(step>=0)tour(-1);if(playing)halt();note('');panel.showModal()}
 $('source').onclick=openSource
 $('dismiss').onclick=()=>panel.close()
-$('demo').onclick=()=>{if(confirm('Load Afterglow? Saved layers will reopen when you reselect the recording. Export mixer edits first.')){restoreSong(true);panel.close()}}
+$('demo').onclick=()=>{if(confirm('Load Afterglow? Reselect the recording and choose Show layers to reopen it. Export mixer edits first.')){restoreSong(true);panel.close()}}
 $('pick').onclick=()=>$('file').click()
 $('file').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)selectSource(f)}
 window.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()})
@@ -1745,7 +1762,7 @@ async function loadMedia(file,path="",confirmed=false,digest='',saved=null){
  const g=result.meta
  labels=g.names;layers=result.layers;method='program'
  plan.by=(g.fallback?'Fallback · ':'')+(g.model==='astra'?'Codex · ':'Claude Code · ')+modelUsed(g)+' · '+g.effort
- plan.stored=g.stored;plan.ticket=g.ticket;plan.reviewTicket=g.reviewTicket;plan.heard=g.heard;plan.audioSeconds=g.audioSeconds
+ plan.cacheKey=g.cacheKey;plan.stored=g.stored;plan.ticket=g.ticket;plan.reviewTicket=g.reviewTicket;plan.heard=g.heard;plan.audioSeconds=g.audioSeconds
  plan.kind=g.kind;plan.speech=g.kind==='speech'||g.kind==='mixed'&&video||g.kind==='unknown'&&plan.speech
  plan.reason=g.reason;plan.formula=g.formula
  plan.revision=g.revision;plan.receipt=(g.ticket?'Audio attached · Codex turn '+g.ticket+(g.reviewTicket?' · review '+g.reviewTicket:''):'Claude Code · measurements only')+' · '+g.time+' · run '+g.run
@@ -1787,13 +1804,13 @@ async function loadMedia(file,path="",confirmed=false,digest='',saved=null){
  plan.low=plan.bass>=0
  plan.produced=method==='fast'?'Reduced DSP · '+labels.length+' filter groups':'Local spectral program · '+labels.length+(plan.single?' layer':' layers')
  if(session!==job)return
- plan.restored=!!saved;plan.cacheKey=saved?.plan.cacheKey||keyFor(digest)
+ plan.restored=!!saved;plan.cacheKey=saved?.plan.cacheKey||plan.cacheKey||keyFor(digest)
  if(!saved)plan.savedAt=Date.now()
  if(!saved)plan.seconds=(performance.now()-started)/1000
  let state=saved?'Saved layers · no new call':method==='program'?(plan.ticket?'Audio attached':'Measurements only'):'Offline'
  if(!saved&&!digest)state+=' · storage unavailable'
  if(!saved&&plan.stored)state+=' · saved on disk'
- else if(!saved&&!plan.failed&&digest&&!plan.by.startsWith('Fallback')){
+ else if(!saved&&!plan.failed&&digest){
  note('Saving layers on this device…')
  try{
  const audio=layers.map(b=>new Blob([b.getChannelData(0),b.getChannelData(1)]))

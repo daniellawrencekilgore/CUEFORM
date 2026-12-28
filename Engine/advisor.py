@@ -4,6 +4,8 @@ from pathlib import Path
 MODELS={'opus':'claude-opus-5-6','sonnet':'claude-sonnet-5-6','fable':'claude-fable-5-2','astra':'gpt-6.3-astra'}
 cancelled=threading.Event()
 def binary(name):
+    if os.name != 'nt':
+        return shutil.which(name)
     for p in [Path.home()/'.local'/'bin'/(name+'.exe'),Path(os.getenv('APPDATA',str(Path.home())))/'npm'/(name+'.cmd')]:
         if p.is_file():return str(p)
     return shutil.which(name)
