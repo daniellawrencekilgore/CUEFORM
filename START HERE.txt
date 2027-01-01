@@ -1,0 +1,39 @@
+CUEFORM  /  CONNECTED BROWSER
+Windows and Mac    •    Keep this folder together
+
+Install 64-bit Python 3.11 or newer from https://www.python.org/downloads/
+if you don't already have it. Use Chrome for folder selection. The first
+launch installs the audio libraries into this folder. Allow internet access
+during setup. No recording is analyzed during installation.
+
+WINDOWS
+Extract All. Double-click OPEN CUEFORM.cmd. For subsequent launches, use
+the purple CUEFORM shortcut it creates in this folder.
+
+MAC
+Extract the ZIP. In Terminal type python3 followed by a space. Drag
+Install.py from this folder into Terminal and press Return. Once setup
+finishes, double-click the new CUEFORM.app in this folder.
+Leave the app here. This launcher opens the browser and runs a local engine.
+If macOS blocks an app, leave it closed and check the Mac guide.
+https://github.com/daniellawrencekilgore/CUEFORM/blob/main/docs/MAC.md
+
+CONNECT A PROVIDER
+Use one of these official tools with your own account and model access.
+Codex         https://developers.openai.com/codex/cli/   Run codex login
+Claude Code   https://code.claude.com/docs/en/setup      Run claude auth login
+Sign in through the official tool. Never paste passwords or tokens into
+CUEFORM. Restart the launcher after installing a provider.
+Open the studio with the launcher. Opening Engine/CUEFORM.html directly
+cannot start the local engine.
+
+Choose Model, provider and effort, then Save choice. Import your recording
+and click Analyze. Check How it works for the actual provider and model.
+Show layers reopens a saved result without another request. Local only
+is a separate reduced mode. Keep Saved analyses private.
+
+Codex receives the soundtrack as mono audio and measurements after consent.
+Claude Code receives measurements. Optional Codex fallback can send audio
+with permission. Review can use a second request. Provider limits, fees and
+terms may apply. Use recordings you have permission to share.
+Read Quick guide.txt and LICENSE for details.

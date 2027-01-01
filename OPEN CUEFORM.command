@@ -2,8 +2,12 @@
 set -eu
 cd -- "$(dirname -- "$0")"
 if [ ! -x Runtime/bin/python ]; then
-  echo "Run python3 Install.py from the extracted CUEFORM folder first." >&2
-  exit 1
+  if ! command -v python3 >/dev/null; then
+    echo "Install 64-bit Python 3.11 or newer from https://www.python.org/downloads/ first." >&2
+    exit 1
+  fi
+  echo "Setting up CUEFORM in this folder. The first launch needs internet access."
+  python3 -B Install.py
 fi
 # Finder sessions may lack the login shell's Homebrew and CLI paths.
 export PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"

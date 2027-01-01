@@ -1,0 +1,44 @@
+name: Test connected browser ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [connected-browser-release, main]
+    paths: ['Engine/**', 'Install.py', 'OPEN CUEFORM.*', 'desktop/connected.py', 'tests/connected*', 'tests/provider_fixture.py', '.github/workflows/connected.yml', 'requirements.txt', 'START HERE.txt']
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Build and install the browser package in a clean folder
+        run: |
+          python3 desktop/connected.py
+          ditto -x -k desktop/out/CUEFORM-Connected-Browser.zip "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/package/CUEFORM Browser"
+          test -x "OPEN CUEFORM.command"
+          python3 Install.py
+          test -x CUEFORM.app/Contents/MacOS/CUEFORM
+          open "$PWD/CUEFORM.app"
+          for attempt in {1..45}; do
+            if curl --connect-timeout 1 --max-time 4 -fsL http://127.0.0.1:18851/ -o "$RUNNER_TEMP/studio.html"; then break; fi
+            sleep 1
+          done
+          grep -q 'data-science="yes"' "$RUNNER_TEMP/studio.html"
+      - name: Test both CLI protocols with offline fixtures and verify Show layers
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.55.0
+          node tests/connected.cjs --fixtures "$RUNNER_TEMP/package/CUEFORM Browser"

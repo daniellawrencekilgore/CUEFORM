@@ -5,10 +5,10 @@ GET STARTED
 Extract the entire ZIP. Set up Python first using the instructions below. Use Chrome for folder access. Look for Listen · v4.2 next to How it works. Export unsaved edits before closing older tabs. This version starts a local service on the first available port from 18851 through 18860. After ten minutes without a connected tab or active job, it shuts down.
 
 Use 64-bit Python 3.11 or newer. In the extracted folder, set up a private Runtime folder with NumPy and SciPy.
-Windows users run py -3 Install.py and double-click the purple CUEFORM shortcut. OPEN CUEFORM.cmd is the fallback.
+On Windows, double-click OPEN CUEFORM.cmd to install and launch. Use the purple CUEFORM shortcut next time.
 Mac users run python3 Install.py in Terminal, then double-click CUEFORM.app in the same folder. Drag it to the Dock to pin it. For the Terminal fallback, use bash "OPEN CUEFORM.command".
 
-Use the official Codex or Claude Code CLI with your own signed-in account. CUEFORM has no API key field. Usage limits and charges may apply. This build was tested with Codex 0.179.0 on Windows. Local only works without either CLI. Opening the HTML file directly offers reduced offline processing.
+Use the official Codex or Claude Code CLI with your own signed-in account. CUEFORM has no API key field. Usage limits and charges may apply. This build was tested with Codex 0.179.0 on Windows. Local only works without either CLI. Use the launcher to enable providers. Opening the HTML directly disconnects the local engine.
 
 ANALYZE
 Connect a folder and select a recording, or import, drop or record one. The limit is 250 MB and five minutes. New recordings wait for Analyze. The main title still names the playing mix while the new selection is pending. Model changes your choice for the next run. Save choice keeps the current recording. Save & analyze starts the selected job. Afterglow is a built-in seven-channel example generated in your browser.
