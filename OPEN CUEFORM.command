@@ -9,4 +9,4 @@ fi
 export PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"
 export PYTHONUTF8=1
 echo "Opening CUEFORM. Keep this window open while you mix. Press Control-C to stop."
-exec Runtime/bin/python -B Engine/qstudio.py
+exec "$PWD/Runtime/bin/python" -B "$PWD/Engine/qstudio.py"
