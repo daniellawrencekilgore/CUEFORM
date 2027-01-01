@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-26]
+        os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -34,8 +34,25 @@ jobs:
           plutil -lint CUEFORM.app/Contents/Info.plist
           iconutil -c iconset CUEFORM.app/Contents/Resources/CUEFORM.icns -o "$RUNNER_TEMP/CUEFORM.iconset"
           open --stdout "$RUNNER_TEMP/launch.out" --stderr "$RUNNER_TEMP/launch.err" "$PWD/CUEFORM.app"
-          if ! curl --connect-timeout 2 --max-time 8 --retry 20 --retry-connrefused --retry-delay 1 -fsS -L http://127.0.0.1:18851/ -o "$RUNNER_TEMP/studio.html"; then
+          for attempt in {1..20}; do
+            if grep -q 'Local studio is running' "$RUNNER_TEMP/launch.out"; then break; fi
+            sleep 1
+          done
+          ps -axo pid,stat,comm | grep -i python || true
+          lsof -nP -iTCP:18851-18860 -sTCP:LISTEN || true
+          for port in {18851..18860}; do
+            if curl --connect-timeout 2 --max-time 5 -fsS "http://127.0.0.1:$port/cueform-ready" -D - -o /dev/null | grep -qi 'X-Cueform: cueform-listen'; then
+              echo "CUEFORM ready on $port"
+              curl -fsSL --max-time 15 "http://127.0.0.1:$port/" -o "$RUNNER_TEMP/studio.html"
+              break
+            fi
+          done
+          if [[ ! -s "$RUNNER_TEMP/studio.html" ]]; then
             tail -n 25 "$RUNNER_TEMP/launch.err"
+            for pid in $(pgrep -f '[Pp]ython.*Engine/qstudio.py' || true); do
+              sample "$pid" 1 5 -file "$RUNNER_TEMP/sample.txt" || true
+              grep -E 'getaddrinfo|socket|poll|listen|Python|_wait' "$RUNNER_TEMP/sample.txt" | head -40 || true
+            done
             exit 1
           fi
           grep -q 'data-science="yes"' "$RUNNER_TEMP/studio.html"

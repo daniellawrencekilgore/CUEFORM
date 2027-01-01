@@ -32,12 +32,12 @@ def mac_launcher():
                 CFBundleIdentifier='com.daniellawrencekilgore.cueform',
                 CFBundleExecutable='CUEFORM', CFBundleIconFile='CUEFORM.icns',
                 CFBundlePackageType='APPL', CFBundleVersion='1',
-                CFBundleShortVersionString='4.2', NSHighResolutionCapable=True, LSUIElement=True)
+                CFBundleShortVersionString='4.2', NSHighResolutionCapable=True)
     (contents / 'Info.plist').write_bytes(plistlib.dumps(info))
     executable.write_text("""#!/bin/bash
 set -eu
 cd -- "$(dirname -- "$0")/../../.."
-exec /bin/bash "./OPEN CUEFORM.command" </dev/null
+/bin/bash "./OPEN CUEFORM.command" </dev/null >/dev/null 2>&1 &
 """, encoding='utf-8', newline='\n')
     executable.chmod(0o755)
     os.utime(app, None)
