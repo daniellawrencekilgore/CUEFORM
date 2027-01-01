@@ -1,0 +1,30 @@
+name: Compare Mac policy results
+on:
+  push:
+    branches: [mac-policy-qa]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    steps:
+      - name: Compare unmodified downloads with installed Chrome on this runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sw_vers
+          cd "$RUNNER_TEMP"
+          gh release download v4.3.2 --repo "$GITHUB_REPOSITORY" -p 'CUEFORM-Mac-*.zip' -p SHA256SUMS.txt
+          for cpu in x64 arm64; do
+            zip="CUEFORM-Mac-$cpu.zip"
+            tr -d '\r' < SHA256SUMS.txt | awk -v file="$zip" '$2 == file' | shasum -a 256 -c -
+            ditto -x -k "$zip" "$cpu"
+            codesign --verify --deep --strict "$cpu/CUEFORM.app"
+          done
+          for app in '/Applications/Google Chrome.app' x64/CUEFORM.app arm64/CUEFORM.app; do
+            echo "Inspecting $app"
+            spctl --assess --type execute --verbose=4 "$app" || echo "Rejected $app"
+            syspolicy_check distribution "$app" || echo "System policy errors on $app"
+          done
