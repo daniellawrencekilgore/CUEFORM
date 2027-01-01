@@ -19,3 +19,12 @@ Run the built executable with `--cueform-smoke` to test an isolated disposable p
 
 The [license](../LICENSE) permits private builds. Only the rights holder or someone with written permission may distribute release builds. Package only the public build. Never include a private demo, source media, profile, credentials, analysis data or development directories. Runtime licenses ship with Electron and the bundled engine.
 
+## Check the downloaded app
+
+Launching an app on a build runner does not test Gatekeeper for an internet download. On macOS, download the official ZIP, check its SHA-256, extract it normally and run `bash desktop/check-mac.sh "/path/to/CUEFORM.app"`. Strict mode returns a failure if Developer ID signatures, ticket validation or system policy checks fail. The optional `--report` mode allows collecting diagnostics on known unnotarized community builds. A green report job means the diagnostic finished. Inspect the warnings before describing a release.
+
+For a trusted native distribution, sign every nested executable, library and framework and then the outer bundle using a Developer ID Application identity, hardened runtime, required entitlements and secure timestamps. Submit the archive for [Apple notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). Staple the accepted ticket to the app, validate it, repackage and check the final ZIP on each architecture. Verify a fresh first launch on a separate Mac with normal security controls before claiming the warning is resolved. Never commit signing credentials.
+
+## Single-file browser build
+
+From the repository root run `python3 desktop/browser.py`. The output is `desktop/out/CUEFORM-Browser.html` and its own SHA-256 checksum. The public HTML and icon are combined without changing the app logic. Run `node tests/portable.cjs` with Chrome and playwright-core installed to test the file offline. The browser build omits the desktop engine and provider connections.

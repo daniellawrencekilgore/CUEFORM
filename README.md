@@ -10,17 +10,21 @@ Explore a recording in layers, see where the sounds sit, and make your own mix. 
 
 ## Get started
 
+> **Using a Mac?** [Download the browser edition](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) and open the file in Chrome to try the mixer, local filters and WAV export. No installation or changes to your Mac's security settings are needed. Codex and Claude Code require the desktop app or a configured source installation.
+>
+> The Mac desktop ZIPs are still ad hoc signed and lack Apple notarization. If you see **“CUEFORM” Not Opened**, choose **Done** and read [Mac first-launch help](docs/MAC.md).
+
 **[Download CUEFORM Desktop](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)**
 
 | System | Download | Open |
 | --- | --- | --- |
 | Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
-| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
-| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-arm64.zip) | Read [Mac first-launch help](docs/MAC.md) before opening this unnotarized build. |
+| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-x64.zip) | Read [Mac first-launch help](docs/MAC.md) before opening this unnotarized build. |
 
 Check **About This Mac** if you are unsure which Mac to choose. Use the release assets above for the desktop app. GitHub's green Code button downloads source files.
 
-**First launch.** This community build has no Windows publisher certificate or Apple Developer ID notarization. Windows may warn and macOS may block it. Verify the origin and checksums, respect your security settings, and use the [source option](#optional-source-installation) if your system blocks the app. No account is needed for the demo or local filters.
+**First launch.** Windows may warn because the build has no publisher certificate. Check the source and checksums and respect your security settings. For provider support without a desktop download, developers can review the [source option](#optional-source-installation). No account is needed for the demo or local filters.
 
 [Install with an assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md) · [Build desktop from source](desktop/README.md)
 
