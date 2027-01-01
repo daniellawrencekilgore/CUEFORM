@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26]
+        os: [macos-15-intel, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -33,10 +33,6 @@ jobs:
           test -x CUEFORM.app/Contents/MacOS/CUEFORM
           plutil -lint CUEFORM.app/Contents/Info.plist
           iconutil -c iconset CUEFORM.app/Contents/Resources/CUEFORM.icns -o "$RUNNER_TEMP/CUEFORM.iconset"
-          sed -i '' 's|>/dev/null 2>\&1|>"$PWD/source-launch.log" 2>\&1|' CUEFORM.app/Contents/MacOS/CUEFORM
-          sed -i '' '/^exec /i\
-          "$PWD/Runtime/bin/python" -c "import sys; print(sys.prefix,sys.base_prefix);import numpy,scipy; print(numpy.__version__,scipy.__version__)"
-          ' "OPEN CUEFORM.command"
           open "$PWD/CUEFORM.app"
           # Finder can spend more than eight seconds starting a cold Python runtime.
           for attempt in {1..45}; do
@@ -46,9 +42,6 @@ jobs:
             fi
             sleep 1
           done
-          wc -c "$RUNNER_TEMP/studio.html" || true
-          grep -Eo '<body[^>]*>' "$RUNNER_TEMP/studio.html" | cut -c1-90 || true
-          head -30 source-launch.log || true
           test -s "$RUNNER_TEMP/studio.html"
           grep -q 'data-science="yes"' "$RUNNER_TEMP/studio.html"
       - name: Test Chrome playback controls and saved layers offline

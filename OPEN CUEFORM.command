@@ -9,4 +9,12 @@ fi
 export PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"
 export PYTHONUTF8=1
 echo "Opening CUEFORM. Keep this window open while you mix. Press Control-C to stop."
+if [[ -f Runtime/cueform-arch ]]; then
+  cpu=$(<Runtime/cueform-arch)
+  case "$cpu" in
+    arm64|x86_64) exec /usr/bin/arch "-$cpu" "$PWD/Runtime/bin/python" -B "$PWD/Engine/qstudio.py" ;;
+    *) echo "Invalid runtime architecture. Run python3 Install.py again." >&2; exit 1 ;;
+  esac
+fi
+# Existing source installations without an architecture marker.
 exec "$PWD/Runtime/bin/python" -B "$PWD/Engine/qstudio.py"
