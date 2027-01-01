@@ -22,6 +22,8 @@ Every download below supports **Codex and Claude Code** through your own install
 
 **Connect one provider**  Install [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup) and sign in with `codex login` or `claude auth login`. Restart CUEFORM. Choose **Model → provider and effort → Save choice**, import a recording and click **Analyze**. Check **How it works** for the provider and model that actually ran. [What each provider receives](#optional-providers-and-privacy)
 
+**Mac users**  The [Intel and Apple silicon tests](https://github.com/daniellawrencekilgore/CUEFORM/actions/runs/53186974874) passed with simulated Codex and Claude Code responses. Live analysis with both providers was verified on Windows only. If either connection fails, [ask Codex to set up or troubleshoot both integrations](INSTALL-PROMPT.md#ask-codex-to-check-both-integrations).
+
 **First launch**  The Windows build has no publisher certificate. The older Mac desktop ZIPs failed Gatekeeper assessment. Respect system warnings and leave blocked copies closed. [Mac help](docs/MAC.md) · [Release notes and checksums](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)
 
 [Install with an assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md) · [Build desktop from source](desktop/README.md)

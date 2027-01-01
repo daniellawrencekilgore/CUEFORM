@@ -12,6 +12,12 @@
 
 If you already use Terminal, run `python3 Install.py` from the extracted folder. Running the installer again in the same folder can repair the launcher without replacing your saved analyses.
 
+## If Codex or Claude Code won’t connect
+
+The [Intel and Apple silicon tests](https://github.com/daniellawrencekilgore/CUEFORM/actions/runs/53186974874) passed with simulated Codex and Claude Code responses. Live analysis with both providers was verified on Windows only.
+
+Open the **CUEFORM Browser** folder in Codex and [paste the troubleshooting prompt](../INSTALL-PROMPT.md#ask-codex-to-check-both-integrations). Codex can check the local launcher, CLI installation and sign-in status. Complete any sign-in yourself. You only need the provider you plan to use.
+
 ## Check the connection
 
 Choose **Model**, select a provider and effort and save the choice. Import a recording you have permission to share. Click **Analyze**. **How it works** shows the actual route, including any local result. Check [provider privacy and account requirements](../README.md#optional-providers-and-privacy) before sharing audio.
