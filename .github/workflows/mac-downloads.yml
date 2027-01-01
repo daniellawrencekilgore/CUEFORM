@@ -1,0 +1,43 @@
+name: Check Mac downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [mac-download-check]
+    paths: ['desktop/browser.py', 'desktop/check-mac.sh', 'tests/portable.cjs', '.github/workflows/mac-downloads.yml']
+permissions:
+  contents: read
+jobs:
+  download:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: macos-15-intel, cpu: x64}
+          - {runner: macos-26, cpu: arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Test the single-file edition in offline Chrome
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.55.0
+          python3 desktop/browser.py
+          node tests/portable.cjs
+      - name: Check published desktop integrity and report Gatekeeper separately
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPU: ${{ matrix.cpu }}
+        run: |
+          set -euo pipefail
+          tag="v$(node -p "require('./desktop/package.json').version")"
+          zip="CUEFORM-Mac-$CPU.zip"
+          gh release download "$tag" -p "$zip" -p SHA256SUMS.txt -D "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          tr -d '\r' < SHA256SUMS.txt | awk -v file="$zip" '$2 == file' | shasum -a 256 -c -
+          ditto -x -k "$zip" extracted
+          bash "$GITHUB_WORKSPACE/desktop/check-mac.sh" "$RUNNER_TEMP/extracted/CUEFORM.app" --report

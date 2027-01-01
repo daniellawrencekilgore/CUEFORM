@@ -2,7 +2,7 @@
 
 # CUEFORM
 
-Explore a recording in layers, see where the sounds sit, and make your own mix. CUEFORM opens in its own desktop window on Windows and macOS. The audio engine and interface are included. No Python, Node.js or separate browser installation is needed.
+Explore a recording in layers, see where the sounds sit, and make your own mix. Use the standalone desktop app on Windows or open the single-file edition in Chrome on a Mac. Neither option requires installing Python or Node.js.
 
 ![Studio showing the seven demo channels and the bass mixer](docs/studio.png)
 
@@ -10,17 +10,20 @@ Explore a recording in layers, see where the sounds sit, and make your own mix. 
 
 ## Get started
 
-**[Download CUEFORM Desktop](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)**
+> **Using a Mac?** [Download the browser edition](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) and open the file in Chrome to try the mixer, local filters and WAV export. No installation or changes to your Mac's security settings are needed. Codex and Claude Code require the desktop app or a configured source installation.
+>
+> The 4.3.2 Mac app lacks Developer ID signing and Apple notarization. It did not pass Gatekeeper assessment. Please use the browser version on Mac. If you see **“CUEFORM” Not Opened**, choose **Done** and read [Mac first-launch help](docs/MAC.md).
+
+**[All downloads and release notes](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)**
 
 | System | Download | Open |
 | --- | --- | --- |
 | Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
-| Mac with Apple silicon (M series) | [Apple silicon ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-arm64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
-| Mac with Intel processor | [Intel ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Mac-x64.zip) | Unzip, move **CUEFORM.app** to Applications and double-click it. |
+| Mac (Apple silicon or Intel) | [Browser download](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) | Open **CUEFORM-Browser.html** in Chrome. [Mac first-launch help](docs/MAC.md) |
 
-Check **About This Mac** if you are unsure which Mac to choose. Use the release assets above for the desktop app. GitHub's green Code button downloads source files.
+GitHub's green Code button downloads the source files. The original Mac desktop ZIPs remain archived in the release assets.
 
-**First launch.** This community build has no Windows publisher certificate or Apple Developer ID notarization. Windows may warn and macOS may block it. Verify the origin and checksums, respect your security settings, and use the [source option](#optional-source-installation) if your system blocks the app. No account is needed for the demo or local filters.
+**First launch.** Windows may warn because the build has no publisher certificate. Check the source and checksums and respect your security settings. For provider support without a desktop download, developers can review the [source option](#optional-source-installation). No account is needed for the demo or local filters.
 
 [Install with an assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md) · [Build desktop from source](desktop/README.md)
 
@@ -32,7 +35,7 @@ Click **Play**, choose **Drop I**, and try **Low rider**. Compare **A Original**
 
 ## Use your own recording
 
-Drop a file or choose **Import**. Select **Model**, choose your provider and effort, save the choice and click **Analyze**. When the file content matches a saved analysis, **Show layers** replaces Analyze. It opens the saved audio locally with no provider call, even if you changed the model. The current model and effort are preferred, then the latest available result. Changed files need a new analysis. To intentionally process a saved recording again, reopen its layers, choose **Analyze again** and confirm. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
+Drop a file or choose **Import**. In the single-file browser edition, click **Analyze** to use local filters. In the desktop app or a configured source installation, you can first use **Model** to choose a provider and effort. When the file content matches a saved analysis, **Show layers** replaces Analyze. It opens the saved audio locally with no provider call, even if you changed the model. The current model and effort are preferred, then the latest available result. Changed files need a new analysis. To intentionally process a saved recording again, reopen its layers, choose **Analyze again** and confirm. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
 
 - **Studio** offers solos, mutes, EQ, pan, echo, section loops, presets, A/B, and export. The demo also supports reordering and a bass MIDI sketch. Imported recordings can have a Score & FX lane when you add a sound.
 - **Spectrum** shows frequency history for the selected layer.
