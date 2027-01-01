@@ -88,6 +88,14 @@ def install():
     run('-c', "import sys; sys.path.insert(0,'Engine'); import qstudio; "
         "assert qstudio.load_science(), 'Scientific libraries failed to load'")
     if MAC:
+        # Finder may start a universal Python through Rosetta. Match the CPU
+        # of the interpreter that successfully loaded the installed wheels.
+        cpu = subprocess.check_output(
+            [str(PYTHON), '-I', '-B', '-c', 'import platform; print(platform.machine())'],
+            cwd=ROOT, env=env, text=True).strip()
+        if cpu not in ('arm64', 'x86_64'):
+            raise SystemExit('Unsupported Mac runtime architecture.')
+        (RUNTIME / 'cueform-arch').write_text(cpu, encoding='ascii')
         launcher = ROOT / LAUNCHER
         launcher.chmod(launcher.stat().st_mode | 0o100)
     try:

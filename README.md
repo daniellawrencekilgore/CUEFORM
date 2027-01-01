@@ -71,7 +71,7 @@ Upgrading from the source build? With CUEFORM closed, copy your own saved `.cfa`
 
 ## Optional source installation
 
-The original browser edition is available for developers. The steps below apply only to the source ZIP.
+To use the local Python engine and optional provider tools in a browser, download the [current source ZIP](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip). The Mac startup fixes are in this branch. The source archives attached to v4.3.2 predate those fixes. The steps below apply only to source installations.
 
 Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together. Installation creates the app icon in that folder. Nothing is pinned automatically. The studio opens in a browser tab with the same icon.
 

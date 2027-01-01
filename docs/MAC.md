@@ -33,4 +33,4 @@ A matching hash confirms that the bytes match the listed release. It does not ce
 
 The released Mac app did not pass Gatekeeper assessment. The Intel distribution check also reported an internal XProtect error. That diagnostic is inconclusive. Keep the desktop app closed and use the browser edition while verification remains unresolved. Do not approve a security exception for this build.
 
-For provider support, developers can review the [source installation instructions](../README.md#optional-source-installation). This requires Python and your own configured provider tools. Read and understand the source before running it.
+For provider support, developers can review the [source installation instructions](../README.md#optional-source-installation). Use the current main branch and run its installer in a fresh folder. It matches Finder’s Python architecture to the installed audio libraries and avoids a network lookup during startup. This requires Python and your own configured provider tools. Read and understand the source before running it.
