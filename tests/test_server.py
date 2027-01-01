@@ -33,6 +33,13 @@ class ServerTests(unittest.TestCase):
         cls.worker = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.worker.start()
 
+    def test_loopback_starts_without_reverse_dns(self):
+        with patch("socket.getfqdn", side_effect=AssertionError("unexpected reverse DNS")):
+            with q.StudioServer(("127.0.0.1", 0), q.Handler) as server:
+                self.assertEqual(server.server_name, "127.0.0.1")
+                self.assertGreater(server.server_port, 0)
+                self.assertEqual(server.server_port, server.socket.getsockname()[1])
+
     @classmethod
     def tearDownClass(cls):
         cls.server.shutdown()
