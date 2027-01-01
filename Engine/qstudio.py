@@ -423,7 +423,11 @@ class StudioServer(ThreadingHTTPServer):
         import socket
         if hasattr(socket,'SO_EXCLUSIVEADDRUSE'):
             self.socket.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
-        super().server_bind()
+        # HTTPServer resolves its own address with getfqdn, which can stall
+        # macOS startup offline. Both launchers use numeric loopback only.
+        from socketserver import TCPServer
+        TCPServer.server_bind(self)
+        self.server_name,self.server_port=self.server_address[:2]
 
 def main():
     import http.client

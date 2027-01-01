@@ -13,8 +13,11 @@ permissions:
   contents: read
 jobs:
   mac:
-    # Exercise Intel on branches and Apple silicon on the published main branch.
-    runs-on: ${{ github.ref == 'refs/heads/main' && 'macos-latest' || 'macos-15-intel' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +34,15 @@ jobs:
           plutil -lint CUEFORM.app/Contents/Info.plist
           iconutil -c iconset CUEFORM.app/Contents/Resources/CUEFORM.icns -o "$RUNNER_TEMP/CUEFORM.iconset"
           open "$PWD/CUEFORM.app"
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS -L http://127.0.0.1:18851/ -o "$RUNNER_TEMP/studio.html"
+          # Finder can spend more than eight seconds starting a cold Python runtime.
+          for attempt in {1..45}; do
+            if curl --connect-timeout 1 --max-time 4 -fsL http://127.0.0.1:18851/ -o "$RUNNER_TEMP/studio.html"; then
+              echo "Local service responded on attempt $attempt"
+              break
+            fi
+            sleep 1
+          done
+          test -s "$RUNNER_TEMP/studio.html"
           grep -q 'data-science="yes"' "$RUNNER_TEMP/studio.html"
       - name: Test Chrome playback controls and saved layers offline
         run: |
