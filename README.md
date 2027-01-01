@@ -2,7 +2,7 @@
 
 # CUEFORM
 
-Explore a recording in layers, see where the sounds sit, and make your own mix. Use the standalone desktop app on Windows or open the single-file edition in Chrome on a Mac. Neither option requires installing Python or Node.js.
+Explore a recording in layers, see where the sounds sit, and make your own mix. Use Codex or Claude Code to design a separation strategy for each recording. CUEFORM applies it locally to your audio.
 
 ![Studio showing the seven demo channels and the bass mixer](docs/studio.png)
 
@@ -10,20 +10,19 @@ Explore a recording in layers, see where the sounds sit, and make your own mix. 
 
 ## Get started
 
-> **Using a Mac?** [Download the browser edition](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) and open the file in Chrome to try the mixer, local filters and WAV export. No installation or changes to your Mac's security settings are needed. Codex and Claude Code require the desktop app or a configured source installation.
->
-> The 4.3.2 Mac app lacks Developer ID signing and Apple notarization. It did not pass Gatekeeper assessment. Please use the browser version on Mac. If you see **“CUEFORM” Not Opened**, choose **Done** and read [Mac first-launch help](docs/MAC.md).
+Every download below supports **Codex and Claude Code** through your own installed, signed-in CLI. Choose one edition. The browser edition opens a tab and runs the audio engine on your computer.
 
-**[All downloads and release notes](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)**
-
-| System | Download | Open |
+| Choose your edition | Download | First launch |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Windows-x64.zip) | Choose **Extract All**, open the extracted folder and double-click **CUEFORM.exe**. Keep the **App** folder beside it. |
-| Mac (Apple silicon or Intel) | [Browser download](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) | Open **CUEFORM-Browser.html** in Chrome. [Mac first-launch help](docs/MAC.md) |
+| Windows x64 · Desktop | [Windows desktop ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.3/CUEFORM-Windows-x64.zip) | Extract All and double-click **CUEFORM.exe**. Keep the **App** folder beside it. Python is bundled. |
+| Windows · Browser | [Connected browser ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.3/CUEFORM-Connected-Browser.zip) | Extract All and double-click **OPEN CUEFORM.cmd**. It sets up the audio engine and opens the studio. |
+| Mac · Browser (Apple silicon and Intel) | [Connected browser ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.3/CUEFORM-Connected-Browser.zip) | Extract the ZIP, run **Install.py** with Python once and open the new **CUEFORM.app** in that folder. [Mac setup with drag and drop](docs/MAC.md) |
 
-GitHub's green Code button downloads the source files. The original Mac desktop ZIPs remain archived in the release assets.
+**Browser requirements**  Install [64-bit Python 3.11 or newer](https://www.python.org/downloads/) first. The first setup needs internet access to install NumPy and SciPy in the extracted folder. Keep the folder together. Use Chrome for folder selection. Always start with the launcher. Opening an HTML file directly leaves the AI tools disconnected.
 
-**First launch.** Windows may warn because the build has no publisher certificate. Check the source and checksums and respect your security settings. For provider support without a desktop download, developers can review the [source option](#optional-source-installation). No account is needed for the demo or local filters.
+**Connect one provider**  Install [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup) and sign in with `codex login` or `claude auth login`. Restart CUEFORM. Choose **Model → provider and effort → Save choice**, import a recording and click **Analyze**. Check **How it works** for the provider and model that actually ran. [What each provider receives](#optional-providers-and-privacy)
+
+**First launch**  The Windows build has no publisher certificate. The older Mac desktop ZIPs failed Gatekeeper assessment. Respect system warnings and leave blocked copies closed. [Mac help](docs/MAC.md) · [Release notes and checksums](https://github.com/daniellawrencekilgore/CUEFORM/releases/latest)
 
 [Install with an assistant](INSTALL-PROMPT.md) · [Performance and flame graphs](docs/PERFORMANCE.md) · [Build desktop from source](desktop/README.md)
 
@@ -35,7 +34,7 @@ Click **Play**, choose **Drop I**, and try **Low rider**. Compare **A Original**
 
 ## Use your own recording
 
-Drop a file or choose **Import**. In the single-file browser edition, click **Analyze** to use local filters. In the desktop app or a configured source installation, you can first use **Model** to choose a provider and effort. When the file content matches a saved analysis, **Show layers** replaces Analyze. It opens the saved audio locally with no provider call, even if you changed the model. The current model and effort are preferred, then the latest available result. Changed files need a new analysis. To intentionally process a saved recording again, reopen its layers, choose **Analyze again** and confirm. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
+Drop a file or choose **Import**. Choose your provider and effort under **Model**. Save your choice, then click **Analyze**. When the file content matches a saved analysis, **Show layers** replaces Analyze. It opens the saved audio locally with no provider call, even if you changed the model. The current model and effort are preferred, then the latest available result. Changed files need a new analysis. To intentionally process a saved recording again, reopen its layers, choose **Analyze again** and confirm. Use **How it works** to check the actual route, whether the result was restored and which checks ran.
 
 - **Studio** offers solos, mutes, EQ, pan, echo, section loops, presets, A/B, and export. The demo also supports reordering and a bass MIDI sketch. Imported recordings can have a Score & FX lane when you add a sound.
 - **Spectrum** shows frequency history for the selected layer.
@@ -57,7 +56,7 @@ Install the official [Codex CLI](https://developers.openai.com/codex/cli/) or [C
 
 A model proposes a recording-specific set of equations based on timing, frequency, pitch, attacks and stereo position. CUEFORM validates the restricted expressions and applies them locally. It checks overlap and whether the layers recombine. Separation is approximate. Quiet or similar parts can merge, and a clean sum does not guarantee clean solos. The app does not download pretrained separation weights.
 
-Desktop keeps saved audio in your user account, under `%APPDATA%\CUEFORM` on Windows or `~/Library/Application Support/CUEFORM` on macOS. **Saved analyses** contains provider results and **Profile** contains local storage and preferences. Keep both private. Export your mix before leaving a recording. The local service is restricted to this app window and exits when you quit. No website or public server is needed.
+The connected browser edition keeps saved layers in **Saved analyses** inside the extracted folder. Desktop keeps saved audio in your user account, under `%APPDATA%\CUEFORM` on Windows or `~/Library/Application Support/CUEFORM` on macOS. **Saved analyses** contains provider results and **Profile** contains local storage and preferences. Keep both private. Export your mix before leaving a recording. The local service is restricted to this app window and exits when you quit. No website or public server is needed.
 
 Upgrading from the source build? With CUEFORM closed, copy your own saved `.cfa` files from the original **Saved analyses** folder into the desktop **Saved analyses** folder. Keep the originals and avoid overwriting existing results. Local browser storage does not migrate automatically. Reselect the original recording and wait for **Show layers** before requesting a fresh analysis.
 
@@ -66,12 +65,12 @@ Upgrading from the source build? With CUEFORM closed, copy your own saved `.cfa`
 - **CLI unavailable** — Check login and model access, or try Local only. Older CLIs may lack native audio input or model confirmation.
 - **Slow analysis** — Start with a short passage and Medium. Review may make a second request. Cancellation cannot reverse already submitted usage.
 - **Blank Soul view** — Check graphics acceleration and WebGL 2 support, then reopen CUEFORM. Studio and Spectrum remain usable.
-- **No Python launcher** — Install [64-bit Python](https://www.python.org/downloads/) or run the installer with an existing compatible `python`. For an offline demo only, open `Engine/CUEFORM.html` directly.
+- **No Python launcher** — Install [64-bit Python](https://www.python.org/downloads/) or run the installer with an existing compatible `python`. Restart from the CUEFORM launcher after setup.
 - **Moving computers** — Extract a clean copy and rerun the installer. Keep saved analyses separate and never upload your Runtime folder.
 
 ## Optional source installation
 
-To use the local Python engine and optional provider tools in a browser, download the [current source ZIP](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip). The Mac startup fixes are in this branch. The source archives attached to v4.3.2 predate those fixes. The steps below apply only to source installations.
+To use the local Python engine and optional provider tools in a browser, download the [current source ZIP](https://github.com/daniellawrencekilgore/CUEFORM/archive/refs/heads/main.zip). For everyday use, the connected browser ZIP above includes the same engine, without the development files. The steps below apply only to source installations.
 
 Extract the ZIP into a writable folder. Use 64-bit Python 3.11 or newer, with NumPy and SciPy wheels available for your system. Chrome is recommended for folder selection. Soul needs WebGL 2 and graphics acceleration. The installer creates a private Python environment in the project folder. Keep the whole folder together. Installation creates the app icon in that folder. Nothing is pinned automatically. The studio opens in a browser tab with the same icon.
 
@@ -102,7 +101,7 @@ In a terminal in the extracted folder, run `py -3 Install.py` (or `python Instal
 | `tests/` | Automated tests and offline benchmark |
 | `benchmarks/`, `docs/` | Profiling tools, results and flame graphs |
 
-Run `Runtime/bin/python -B -m unittest discover -s tests` on macOS or `Runtime\Scripts\python.exe -B -m unittest discover -s tests` on Windows for offline checks. The optional browser tests require Node, Chrome and playwright-core. They run with no AI calls. See [measurements and reproduction instructions](docs/PERFORMANCE.md).
+Run `Runtime/bin/python -B -m unittest discover -s tests` on macOS or `Runtime\Scripts\python.exe -B -m unittest discover -s tests` on Windows for offline checks. The automated browser tests require Node, Chrome and playwright-core. CI uses offline provider fixtures. [Connected browser verification](docs/CONNECTED.md) includes a separate opt-in check for live accounts. See [measurements and reproduction instructions](docs/PERFORMANCE.md).
 
 
 ## License and contributions

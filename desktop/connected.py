@@ -18,7 +18,7 @@ with ZipFile(dest, 'w') as archive:
         if file.is_symlink() or not file.resolve().is_relative_to(root):
             raise ValueError(name)
         data = file.read_bytes()
-        if name.endswith(('.md','.txt','.command','.py','.cmd','.html')):
+        if name == 'LICENSE' or name.endswith(('.md','.txt','.command','.py','.cmd','.html')):
             data = data.replace(b'\r\n', b'\n')
             if name.endswith('.cmd'):
                 data = data.replace(b'\n',b'\r\n')

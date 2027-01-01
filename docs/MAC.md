@@ -1,36 +1,35 @@
-# Opening CUEFORM on a Mac
+# CUEFORM for Mac
 
-## Try it in your browser
+[Download the connected browser ZIP](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.3/CUEFORM-Connected-Browser.zip) for Apple silicon or Intel. The browser is the interface. A local Python service connects to your signed-in Codex or Claude Code and processes the audio on your Mac.
 
-[Download CUEFORM-Browser.html](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) from the official 4.3.2 release. Open the downloaded file in Chrome on your Mac. You can drag the file from Downloads into a new Chrome tab. Keep the file in a stable location if you want to reuse local browser data.
+## Install once
 
-You can play Afterglow, try the mixer, import audio, use local filters and export a WAV without installing the desktop app. The standalone HTML file cannot connect to Codex or Claude Code. Saved data is separate from the desktop app and depends on your browser. Export your work before leaving.
+1. Make sure [64-bit Python 3.11 or newer](https://www.python.org/downloads/macos/) is installed. Use Chrome for folder selection. Install [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup) if you want AI analysis.
+2. Double-click the ZIP to extract it. Move **CUEFORM Browser** to a writable folder where you want to keep it. Open that folder.
+3. Open Terminal, type `python3` followed by a space, then drag **Install.py** from Finder into Terminal. Press Return. Setup needs internet access and installs the audio libraries into **Runtime** inside the folder. It sends no recording to a provider.
+4. Sign in to your chosen CLI using `codex login` or `claude auth login`. Check with `codex login status` or `claude auth status`. Keep your credentials in the official CLI.
+5. Double-click the new **CUEFORM.app** inside **CUEFORM Browser**. This locally created launcher opens the browser. Leave it in the folder. You can drag its icon to the Dock for next time.
 
-## Why the Mac app may be blocked
+If you already use Terminal, run `python3 Install.py` from the extracted folder. Running the installer again in the same folder can repair the launcher without replacing your saved analyses.
 
-The 4.3.2 desktop ZIPs for Apple silicon and Intel Macs have an ad hoc signature. They have no Apple Developer ID Application signature or Apple notarization ticket. The fact that the app runs in a build test does not establish that Gatekeeper will accept a download.
+## Check the connection
 
-If you see **“CUEFORM” Not Opened** and **“Apple could not verify…”**, select **Done**. Apple could not verify the app. This warning alone does not establish whether the app contains malware. [Apple explains the different warnings here](https://support.apple.com/en-us/102445).
+Choose **Model**, select a provider and effort and save the choice. Import a recording you have permission to share. Click **Analyze**. **How it works** shows the actual route, including any local result. Check [provider privacy and account requirements](../README.md#optional-providers-and-privacy) before sharing audio.
 
-**If macOS reports detected malware, damage or tampering, or your download doesn't match its checksum, stop.** Do not open that copy. Never disable Gatekeeper or remove quarantine attributes. On managed Macs, follow your administrator's policy.
+**Show layers** opens a previously analyzed file without another provider call. New browser installations have their own **Saved analyses** folder. Keep it private. When upgrading, close CUEFORM and copy your own saved .cfa files into the new folder without overwriting existing results.
 
-## Check the desktop download
+If only Local is available, check that the studio address starts with `http://127.0.0.1:`. A tab opened directly from an HTML file has no engine. Close that tab and use the launcher. If a CLI is missing, verify its sign-in and restart the local service. A compatible CLI, an eligible account and access to the selected model are required.
 
-Only use the [official release](https://github.com/daniellawrencekilgore/CUEFORM/releases/tag/v4.3.2). Choose Apple menu → About This Mac. Use **arm64** for an Apple chip or **x64** for an Intel processor.
+## If you downloaded an older native Mac app
 
-If you downloaded the ZIP into Downloads, run the matching command in Terminal and compare the entire result with [SHA256SUMS.txt](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/SHA256SUMS.txt).
+The archived v4.3.2 Mac desktop ZIPs lack Developer ID signing and Apple notarization. Both failed Gatekeeper assessment. If macOS says **“CUEFORM” Not Opened**, choose **Done** and leave that copy closed. Apple’s warning alone does not establish whether an app contains malware. [Apple explains its warnings](https://support.apple.com/en-us/102445).
+
+Use the connected browser package linked above. Respect system warnings. If macOS blocks an item, detects malware or reports damage, stop. Do not disable Gatekeeper or change quarantine settings.
+
+To check the browser ZIP in Downloads, run this in Terminal and compare the entire hash with [SHA256SUMS.txt](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.3/SHA256SUMS.txt).
 
 ```sh
-# Apple silicon
-shasum -a 256 "$HOME/Downloads/CUEFORM-Mac-arm64.zip"
-# Intel
-shasum -a 256 "$HOME/Downloads/CUEFORM-Mac-x64.zip"
+shasum -a 256 "$HOME/Downloads/CUEFORM-Connected-Browser.zip"
 ```
 
-A matching hash confirms that the bytes match the listed release. It does not certify the publisher or prove the software is safe. The [browser file has a separate checksum](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html.sha256).
-
-## Desktop verification status
-
-The released Mac app did not pass Gatekeeper assessment. The Intel distribution check also reported an internal XProtect error. That diagnostic is inconclusive. Keep the desktop app closed and use the browser edition while verification remains unresolved. Do not approve a security exception for this build.
-
-For provider support, developers can review the [source installation instructions](../README.md#optional-source-installation). Use the current main branch and run its installer in a fresh folder. It matches Finder’s Python architecture to the installed audio libraries and avoids a network lookup during startup. This requires Python and your own configured provider tools. Read and understand the source before running it.
+A matching hash confirms that the bytes match the listed release. It does not certify the publisher.

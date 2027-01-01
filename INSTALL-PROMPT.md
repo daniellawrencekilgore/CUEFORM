@@ -1,12 +1,14 @@
 # Set up CUEFORM with an assistant
 
-Review the [free-use license](LICENSE) before installing. Paid creative work is allowed. Share the official link instead of redistributing the app.
-
-**Mac users** can [open the local-only browser edition](https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html) in Chrome or read [Mac first-launch help](docs/MAC.md) for the current desktop verification status.
-
-Copy this into an assistant that can download and open files on your computer.
+Review the [free-use license](LICENSE) and [provider data flows](README.md#optional-providers-and-privacy). Share the official link. Copy this into an assistant with permission to download files and run software on your computer.
 
 ```text
-Help me set up CUEFORM from https://github.com/daniellawrencekilgore/CUEFORM/releases/latest on this computer. Detect the operating system and CPU first. For macOS, stop before installing a native app. The 4.3.2 Mac app did not pass Gatekeeper. Offer the local-only browser download at https://github.com/daniellawrencekilgore/CUEFORM/releases/download/v4.3.2/CUEFORM-Browser.html and explain that it cannot use Codex or Claude Code. Check its separate .html.sha256 checksum if the user chooses it. Do not change Mac security settings. The remaining instructions are for Windows x64 only. Use the Windows x64 ZIP. Do not download the source archive or install Python, Node, Chrome or other runtimes. Verify the ZIP against the SHA256SUMS.txt release file. Extract it in a new folder without overwriting an earlier installation or saved analyses. On Windows keep CUEFORM.exe and the App folder together. This Windows build does not have a verified publisher certificate. Do not disable OS security, strip quarantine flags or bypass warnings. Report any block to me. Do not approve a security exception for me. If allowed, launch CUEFORM and verify the practice track opens in its own window. Explain where to double-click next time. Leave optional Codex and Claude Code setup to me unless I request it. Do not upload audio, sign in, run a provider request or ask for secrets.
-```
+Install CUEFORM from https://github.com/daniellawrencekilgore/CUEFORM/releases/latest. Check my operating system and CPU. On Windows x64 use CUEFORM-Windows-x64.zip by default or CUEFORM-Connected-Browser.zip if I ask for browser mode. On Mac use CUEFORM-Connected-Browser.zip. For other platforms report the requirements before proceeding.
 
+Verify the ZIP against SHA256SUMS.txt from the same release. Extract into a fresh writable folder and preserve older installations, profiles and saved analyses. Respect OS security controls. Stop and report any security warning. Never disable a protection, remove quarantine or approve an exception.
+
+For Windows desktop, keep the App folder next to CUEFORM.exe and open the executable. No Python installation is needed.
+For browser mode, verify 64-bit Python 3.11+ is available. If absent, point me to python.org and ask before installing anything system-wide. On Windows launch OPEN CUEFORM.cmd. On macOS run python3 Install.py in the extracted folder then open the CUEFORM.app it created there. The first setup installs NumPy and SciPy locally. Keep the folder together. Verify the studio uses 127.0.0.1. Never open a standalone HTML file in place of the launcher.
+
+Check the availability of codex login status and claude auth status without exposing account details. Help me connect my preferred official CLI. Let me complete authentication myself. Never request secrets. Do not submit a provider request or upload any media. Verify Afterglow loads, show me where to launch next time, and explain how to choose Model, save the effort and click Analyze. Tell me what goes to each provider and that usage limits may apply.
+```

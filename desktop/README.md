@@ -25,6 +25,6 @@ Launching an app on a build runner does not test Gatekeeper for an internet down
 
 For a trusted native distribution, sign every nested executable, library and framework and then the outer bundle using a Developer ID Application identity, hardened runtime, required entitlements and secure timestamps. Submit the archive for [Apple notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). Staple the accepted ticket to the app, validate it, repackage and check the final ZIP on each architecture. Verify a fresh first launch on a separate Mac with normal security controls before claiming the warning is resolved. Never commit signing credentials.
 
-## Single-file browser build
+## Connected browser package
 
-From the repository root run `python3 desktop/browser.py`. The output is `desktop/out/CUEFORM-Browser.html` and its own SHA-256 checksum. The public HTML and icon are combined without changing the app logic. Run `node tests/portable.cjs` with Chrome and playwright-core installed to test the file offline. The browser build omits the desktop engine and provider connections.
+Run `python3 desktop/connected.py` from the repository root. The ZIP in `desktop/out` includes the Python engine, both platform launchers and the user guides. Follow the [connected package test instructions](../docs/CONNECTED.md). The old portable HTML builder is kept solely for historical offline tests.
