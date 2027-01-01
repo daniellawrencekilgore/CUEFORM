@@ -38,6 +38,6 @@ jobs:
           zip="CUEFORM-Mac-$CPU.zip"
           gh release download "$tag" -p "$zip" -p SHA256SUMS.txt -D "$RUNNER_TEMP"
           cd "$RUNNER_TEMP"
-          awk -v file="$zip" '$2 == file' SHA256SUMS.txt | shasum -a 256 -c -
+          tr -d '\r' < SHA256SUMS.txt | awk -v file="$zip" '$2 == file' | shasum -a 256 -c -
           ditto -x -k "$zip" extracted
           bash "$GITHUB_WORKSPACE/desktop/check-mac.sh" "$RUNNER_TEMP/extracted/CUEFORM.app" --report
